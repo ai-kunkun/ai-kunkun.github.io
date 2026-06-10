@@ -3976,6 +3976,11 @@ a:hover {
     text-decoration: none;
 }
 
+.chinese-name {
+    color: #9a532f;
+    font-weight: 720;
+}
+
 .news-list {
     padding: 12px 18px !important;
 }
@@ -4022,5 +4027,1195 @@ a:hover {
 
     .news-item span:last-child {
         font-size: 14px;
+    }
+}
+
+/* ===== Beautify layer: typography, hero motion, micro-interactions ===== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- Academic serif for the name and section headings --- */
+#my-name,
+.md-heading {
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+
+#my-name {
+    background: linear-gradient(115deg, #0f1a2c 0%, #1d3950 52%, #255d77 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: #121c2d !important;
+}
+
+/* --- Scroll progress bar --- */
+#scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2000;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2) 55%, var(--warm));
+    transform: scaleX(0);
+    transform-origin: left;
+    pointer-events: none;
+}
+
+/* --- Hero: neural-network canvas over the cover photo --- */
+#neural-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* --- Avatar: slow rotating gradient ring + gentle hover --- */
+#my-pic {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#my-pic::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 172px;
+    height: 172px;
+    margin: -86px 0 0 -86px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        rgba(37, 93, 119, 0) 0deg,
+        rgba(37, 93, 119, 0.85) 110deg,
+        rgba(45, 119, 111, 0.9) 200deg,
+        rgba(143, 74, 36, 0.65) 290deg,
+        rgba(37, 93, 119, 0) 360deg
+    );
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    animation: avatar-ring-spin 9s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes avatar-ring-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#profile-avatar {
+    transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms ease;
+}
+
+#profile-avatar:hover {
+    transform: scale(1.045) rotate(1.2deg);
+    box-shadow: 0 18px 42px rgba(23, 32, 49, 0.26) !important;
+}
+
+/* --- Typewriter line in the namecard --- */
+#my-research-line {
+    margin-top: 10px;
+    min-height: 24px;
+    color: #1d5a74;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.typing-prefix {
+    margin-right: 7px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.typing-caret {
+    display: inline-block;
+    width: 2px;
+    height: 1.05em;
+    margin-left: 2px;
+    vertical-align: -0.16em;
+    background: #1d5a74;
+    animation: caret-blink 1.05s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+/* --- Nav: scrollspy highlight --- */
+.site-nav .page-link {
+    transition: color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+.site-nav .page-link.nav-active {
+    color: var(--accent);
+    background: #e8f2f5;
+    box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+/* --- Content links: animated underline --- */
+.bio-body p a,
+.news-item span:last-child a,
+.timeline-host a {
+    text-decoration: none;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1.5px;
+    transition: background-size 220ms ease, color 160ms ease;
+}
+
+.bio-body p a:hover,
+.news-item span:last-child a:hover,
+.timeline-host a:hover {
+    background-size: 100% 1.5px;
+}
+
+/* --- News date chip: align with the site palette --- */
+.news-item time {
+    border: 1px solid rgba(37, 93, 119, 0.24);
+    background: #e8f2f5 !important;
+    color: #1d5a74 !important;
+}
+
+/* --- Publications: elegant lift instead of shake --- */
+.pub {
+    margin: 0 -14px;
+    padding: 16px 14px;
+    border-radius: 10px;
+    transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms ease, box-shadow 220ms ease;
+}
+
+.pub:hover {
+    animation: none;
+    transform: translateY(-3px);
+}
+
+.pub-left > .intro-img {
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+}
+
+.pub:hover .intro-img {
+    transform: scale(1.025);
+    box-shadow: 0 14px 30px rgba(24, 33, 47, 0.18);
+}
+
+.pub-left::after {
+    background: linear-gradient(120deg, #255d77, #2d776f);
+    letter-spacing: 0.02em;
+}
+
+.pub-right > .tags > .tag {
+    display: inline-block;
+    transition: color 150ms ease, transform 150ms ease;
+}
+
+.pub-right > .tags > .tag:hover {
+    color: var(--warm);
+    transform: translateY(-1px);
+}
+
+/* --- Bio panels: accent bar + hover lift --- */
+.bio-panel {
+    position: relative;
+    overflow: hidden;
+    transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.bio-panel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: 0.75;
+}
+
+.bio-panel:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 34px rgba(23, 32, 49, 0.1) !important;
+}
+
+/* --- Timeline: breathing dot on the current position --- */
+.timeline-brief .timeline-item:first-child::before {
+    animation: dot-breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes dot-breathe {
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.4);
+        opacity: 0.72;
+    }
+}
+
+/* --- Back to top --- */
+#back-to-top {
+    position: fixed;
+    right: 26px;
+    bottom: 30px;
+    z-index: 1500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff !important;
+    font-size: 17px;
+    box-shadow: 0 12px 26px rgba(23, 32, 49, 0.24);
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition: opacity 240ms ease, transform 240ms ease, box-shadow 240ms ease;
+}
+
+#back-to-top.is-shown {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#back-to-top:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 32px rgba(23, 32, 49, 0.3);
+    color: #fff !important;
+}
+
+/* --- Reduced motion: switch every animation off --- */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    #my-pic::before,
+    .typing-caret,
+    .timeline-brief .timeline-item:first-child::before {
+        animation: none;
+    }
+
+    #profile-avatar,
+    .pub,
+    .pub-left > .intro-img,
+    .bio-panel,
+    #back-to-top {
+        transition: none;
+    }
+
+    #neural-canvas {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 800px) {
+    .pub {
+        margin: 0;
+        padding: 16px 8px;
+    }
+
+    #back-to-top {
+        right: 16px;
+        bottom: 20px;
+        width: 42px;
+        height: 42px;
+    }
+
+    /* Phrases wrap to two lines on narrow screens; reserve the space so the
+       namecard height does not pulse while the typewriter cycles. */
+    #my-research-line {
+        min-height: 48px;
+    }
+}
+
+/* ===== Publications: clean academic list ===== */
+.pub-list {
+    display: block;
+}
+
+.pub {
+    position: relative;
+    margin: 0;
+    padding: 22px 10px;
+    column-gap: 26px;
+    border: 0;
+    border-bottom: 1px solid rgba(215, 226, 234, 0.9);
+    border-radius: 8px;
+    background: transparent;
+    box-shadow: none;
+}
+
+.pub:last-child {
+    border-bottom: 0;
+}
+
+.pub::before {
+    content: none;
+}
+
+.pub:hover {
+    animation: none;
+    transform: none;
+    background: rgba(37, 93, 119, 0.035) !important;
+    box-shadow: none;
+}
+
+.pub-left > .intro-img {
+    height: 170px;
+    border: 1px solid rgba(215, 226, 234, 0.95);
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(23, 32, 49, 0.08);
+}
+
+.pub:hover .intro-img {
+    transform: scale(1.015);
+    box-shadow: 0 10px 24px rgba(23, 32, 49, 0.12);
+}
+
+/* Venue is shown as a refined chip in the publish line instead. */
+.pub-left::after {
+    display: none;
+}
+
+.pub-right > .title {
+    margin-bottom: 7px;
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.38;
+}
+
+.pub-right > .authors {
+    margin-bottom: 8px;
+    color: #4a5870;
+}
+
+.pub-right > .authors b {
+    color: #14202e;
+}
+
+.pub-right > .publish > .place {
+    display: inline-block;
+    padding: 2px 10px;
+    border: 1px solid rgba(37, 93, 119, 0.26);
+    border-radius: 4px;
+    background: #eef5f8;
+    color: #1d5a74;
+    font-size: 12.5px;
+    font-style: normal;
+    font-weight: 760;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pub-right > .tags {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-top: 10px;
+}
+
+.pub-right > .tags > .tag {
+    position: relative;
+    display: inline-block;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: #1666c1;
+    font-size: 15px;
+    font-weight: 680;
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1.5px;
+    transition: color 160ms ease, background-size 220ms ease;
+}
+
+.pub-right > .tags > .tag::before,
+.pub-right > .tags > .tag::after {
+    content: none;
+}
+
+/* Middot separators between the link words. */
+.pub-right > .tags > .tag + .tag::before {
+    content: "\00b7";
+    position: absolute;
+    left: -11px;
+    color: #9aa9ba;
+}
+
+.pub-right > .tags > .tag:hover {
+    color: var(--warm);
+    transform: none;
+    background-size: 100% 1.5px;
+    box-shadow: none;
+}
+
+.pub-right > .tags > .tag.tag-media {
+    color: #b42318;
+}
+
+.pub-right > .tags > .tag.tag-media:hover {
+    color: #8a1a12;
+}
+
+@media screen and (max-width: 800px) {
+    .pub {
+        margin: 0;
+        padding: 18px 4px;
+    }
+}
+
+/* ===== News: clean academic list ===== */
+.news-list {
+    padding: 14px 22px !important;
+}
+
+.news-item {
+    display: grid !important;
+    grid-template-columns: 92px 30px minmax(0, 1fr) !important;
+    align-items: baseline;
+    margin: 0;
+    padding: 9px 2px !important;
+    border-radius: 6px;
+    transition: background-color 180ms ease;
+}
+
+.news-item + .news-item {
+    border-top: 1px dashed rgba(37, 93, 119, 0.16);
+}
+
+.news-item:hover {
+    background: rgba(37, 93, 119, 0.035);
+}
+
+.news-item::before {
+    content: none !important;
+}
+
+.news-item time {
+    display: block;
+    justify-content: flex-start !important;
+    height: auto !important;
+    padding: 0 !important;
+    border: 0;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none;
+    color: #8a5230 !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    font-size: 13px !important;
+    font-weight: 760 !important;
+    text-align: left;
+}
+
+.news-emoji {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px !important;
+    height: 26px !important;
+    border: 0 !important;
+    border-radius: 50%;
+    background: transparent !important;
+    box-shadow: none;
+    font-size: 16px !important;
+    transition: transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.news-item:hover .news-emoji {
+    transform: scale(1.18);
+}
+
+.news-item span:last-child {
+    padding-top: 0;
+}
+
+@media screen and (max-width: 700px) {
+    .news-item {
+        grid-template-columns: 84px 26px minmax(0, 1fr) !important;
+    }
+}
+
+/* ===== Footer: light academic style ===== */
+.site-footer.fancy-footer {
+    margin-top: 26px;
+    padding: 0 0 22px;
+    border-top: 0;
+    background: linear-gradient(180deg, rgba(247, 250, 252, 0.55) 0%, #ecf2f6 100%);
+    color: #44556b;
+    overflow: hidden;
+}
+
+.fancy-footer .footer-accent {
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2) 50%, var(--warm));
+    opacity: 0.5;
+}
+
+.fancy-footer .footer-grid {
+    display: grid;
+    grid-template-columns: minmax(240px, 1.1fr) minmax(300px, 400px) minmax(220px, 1fr);
+    align-items: center;
+    gap: 30px;
+    padding: 28px 0 20px;
+}
+
+.fancy-footer .footer-name {
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+.fancy-footer .footer-tagline {
+    margin: 8px 0 14px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.fancy-footer .footer-social {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.fancy-footer .footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #d6e2eb;
+    border-radius: 50%;
+    background: #fff;
+    color: #3c5168 !important;
+    font-size: 17px;
+    box-shadow: 0 6px 14px rgba(23, 32, 49, 0.06);
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease, color 180ms ease;
+}
+
+.fancy-footer .footer-social a:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff !important;
+    transform: translateY(-3px);
+}
+
+.fancy-footer .footer-mail {
+    color: #1666c1 !important;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.fancy-footer .footer-mail:hover {
+    color: var(--warm) !important;
+}
+
+.fancy-footer .footer-map {
+    display: flex;
+    justify-content: center;
+}
+
+.fancy-footer .footer-visitor-map {
+    width: 100%;
+    max-width: 400px;
+    padding: 10px;
+    border: 1px solid rgba(215, 226, 234, 0.95);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 10px 26px rgba(23, 32, 49, 0.06);
+    text-align: center;
+    overflow: hidden;
+}
+
+.fancy-footer .footer-visitor-map img,
+.fancy-footer .footer-visitor-map canvas,
+.fancy-footer .footer-visitor-map iframe,
+.fancy-footer .footer-visitor-map object,
+.fancy-footer .footer-visitor-map embed {
+    max-width: 100% !important;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* The widget injects an anchor with an inline fixed width (e.g. 400px);
+   cap it so it cannot overflow the footer on narrow screens. */
+.fancy-footer .footer-visitor-map a,
+.fancy-footer .footer-visitor-map div {
+    max-width: 100% !important;
+}
+
+.fancy-footer .footer-meta {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    text-align: right;
+}
+
+.fancy-footer .footer-meta p {
+    margin: 0 0 8px;
+}
+
+.fancy-footer .footer-meta a {
+    color: #1666c1 !important;
+}
+
+.fancy-footer .footer-meta a:hover {
+    color: var(--warm) !important;
+}
+
+.fancy-footer .footer-bottom {
+    padding-top: 14px;
+    border-top: 1px solid rgba(215, 226, 234, 0.9);
+    text-align: center;
+    font-size: 13px;
+    color: #7d8fa3;
+}
+
+@media screen and (max-width: 980px) {
+    .fancy-footer .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+        text-align: center;
+    }
+
+    .fancy-footer .footer-social {
+        justify-content: center;
+    }
+
+    .fancy-footer .footer-meta {
+        text-align: center;
+    }
+}
+
+/* ===== Clean academic pass: remove card chrome site-wide ===== */
+
+/* Quieter page background without the grid-paper pattern. */
+body {
+    background-color: #fafcfd;
+    background-image: linear-gradient(180deg, #fbfdfe 0%, #f2f7fa 55%, #fafcfd 100%);
+    background-size: auto;
+}
+
+/* About: plain text, no box. */
+.bio-body {
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Interests / Education: plain columns instead of panels. */
+.bio-grid {
+    gap: 14px 40px;
+    margin-top: 18px;
+}
+
+.bio-panel {
+    min-height: 0;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: none;
+}
+
+.bio-panel::before {
+    content: none;
+}
+
+.bio-panel:hover {
+    transform: none;
+    box-shadow: none !important;
+}
+
+/* News: no container box; the dashed separators carry the structure. */
+.news-list {
+    padding: 2px 4px !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Experiences: plain entries on the timeline rail. */
+.timeline-body {
+    gap: 24px;
+}
+
+.timeline-body::before {
+    top: 16px;
+    bottom: 18px;
+}
+
+.timeline-brief .timeline-item,
+.timeline-brief .timeline-item:nth-child(odd),
+.timeline-brief .timeline-item:nth-child(even) {
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.timeline-brief .timeline-item::before,
+.timeline-brief .timeline-item:nth-child(odd)::before,
+.timeline-brief .timeline-item:nth-child(even)::before {
+    top: 8px;
+}
+
+/* GitHub: repo list rows instead of cards. */
+.card-container {
+    display: block !important;
+}
+
+.github-card {
+    min-height: 0;
+    margin: 0;
+    padding: 16px 4px !important;
+    border: 0 !important;
+    border-bottom: 1px solid rgba(215, 226, 234, 0.9) !important;
+    border-radius: 6px;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.github-card:last-child {
+    border-bottom: 0 !important;
+}
+
+.github-card::before {
+    content: none;
+}
+
+.github-card:hover {
+    transform: none;
+    border-color: rgba(215, 226, 234, 0.9) !important;
+    background: rgba(37, 93, 119, 0.035) !important;
+    box-shadow: none !important;
+}
+
+.github-card .description {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+.github-card .meta {
+    margin-top: 10px;
+}
+
+.github-card .meta a {
+    padding: 0;
+    background: transparent;
+    color: #4b5a6d;
+}
+
+.github-card .meta a:hover {
+    background: transparent;
+    color: var(--accent);
+}
+
+/* Honors & Awards / Academic Services: plain lists.
+   Mirror the earlier #awards ul / #academicservices ul selectors so the
+   higher ID specificity does not keep the old card chrome. */
+.placeholder-list,
+#awards ul,
+#academicservices ul {
+    padding: 2px 0 2px 24px !important;
+    border: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Footer: keep the map readable but drop the heavy card shadow. */
+.fancy-footer .footer-visitor-map {
+    box-shadow: none;
+}
+
+.fancy-footer .footer-social a {
+    box-shadow: none;
+}
+
+/* ===== 2026 showcase layer: differentiated papers and restored repo cards ===== */
+body {
+    background-color: #f7fafc;
+    background-image:
+        radial-gradient(circle at 8% 22%, rgba(31, 111, 139, 0.09), transparent 24rem),
+        radial-gradient(circle at 92% 58%, rgba(45, 119, 111, 0.08), transparent 28rem),
+        radial-gradient(circle at 48% 94%, rgba(143, 74, 36, 0.055), transparent 24rem),
+        linear-gradient(180deg, #fbfdfe 0%, #f1f7fa 48%, #fafcfd 100%);
+    background-attachment: fixed;
+}
+
+.md-heading {
+    gap: 12px;
+}
+
+.md-heading i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border: 1px solid rgba(143, 74, 36, 0.16);
+    border-radius: 10px;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.96), rgba(239, 247, 249, 0.92));
+    box-shadow: 0 8px 20px rgba(23, 32, 49, 0.07);
+}
+
+/* Use one content edge across every major section. Older rules gave `.bio`
+   and `.publications` different 15px width reductions. */
+#bio,
+#news,
+#timeline,
+#publications,
+#codebase,
+#awards,
+#academicservices {
+    width: 100%;
+    max-width: none;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+/* Publications use color and labels to distinguish conference, journal,
+   year, and the current featured work. */
+.pub-list {
+    display: grid !important;
+    gap: 18px;
+}
+
+.pub {
+    --paper-accent: #2d776f;
+    position: relative;
+    isolation: isolate;
+    display: grid !important;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: center;
+    gap: 24px;
+    min-height: 206px;
+    margin: 0;
+    padding: 18px 22px 18px 24px;
+    border: 1px solid rgba(205, 219, 230, 0.95);
+    border-left: 5px solid var(--paper-accent);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 14px 36px rgba(23, 32, 49, 0.075);
+    overflow: hidden;
+    transition:
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 240ms ease,
+        box-shadow 240ms ease;
+}
+
+.pub::before {
+    content: attr(data-year);
+    position: absolute;
+    right: 18px;
+    bottom: -30px;
+    z-index: -1;
+    color: var(--paper-accent);
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 96px;
+    font-weight: 800;
+    line-height: 1;
+    opacity: 0.035;
+    pointer-events: none;
+}
+
+.pub::after,
+.github-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+        360px circle at var(--spot-x, 50%) var(--spot-y, 0%),
+        rgba(37, 93, 119, 0.105),
+        transparent 52%
+    );
+    opacity: 0;
+    transition: opacity 220ms ease;
+    pointer-events: none;
+}
+
+.pub:hover {
+    transform: translateY(-4px);
+    border-color: rgba(151, 181, 198, 0.92);
+    background: rgba(255, 255, 255, 0.94) !important;
+    box-shadow: 0 20px 44px rgba(23, 32, 49, 0.12);
+}
+
+.pub:hover::after,
+.github-card:hover::after {
+    opacity: 1;
+}
+
+.pub-conference {
+    --paper-accent: #147a72;
+}
+
+.pub-journal {
+    --paper-accent: #8f5a2f;
+}
+
+.pub-left,
+.pub-right {
+    float: none;
+    width: auto;
+}
+
+.pub-left > .intro-img {
+    width: 100%;
+    height: 166px;
+    padding: 8px;
+    border: 1px solid rgba(205, 219, 230, 0.95);
+    border-radius: 10px;
+    background: #fff;
+    object-fit: contain;
+    box-shadow: 0 8px 22px rgba(23, 32, 49, 0.09);
+}
+
+.pub-eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+}
+
+.pub-kind,
+.pub-rank {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 820;
+    letter-spacing: 0.055em;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.pub-kind {
+    border: 1px solid color-mix(in srgb, var(--paper-accent) 35%, white);
+    background: color-mix(in srgb, var(--paper-accent) 9%, white);
+    color: var(--paper-accent);
+}
+
+.pub-rank {
+    border: 1px solid rgba(37, 93, 119, 0.22);
+    background: #edf5f8;
+    color: #225d76;
+}
+
+.pub-right > .title {
+    color: #173c54 !important;
+    font-size: 19px;
+}
+
+.pub-right > .publish > .place {
+    padding: 4px 11px;
+    border: 1px solid color-mix(in srgb, var(--paper-accent) 28%, white);
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--paper-accent) 8%, white);
+    color: var(--paper-accent);
+    letter-spacing: 0.045em;
+}
+
+/* Restore the requested two-column GitHub cards at the same width as the
+   Publications section. */
+#codebase {
+    margin-bottom: 42px;
+}
+
+.card-container {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+}
+
+.github-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    min-height: 220px;
+    margin: 0;
+    padding: 26px 28px 24px 34px !important;
+    border: 1px solid rgba(197, 215, 228, 0.96) !important;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.9) !important;
+    box-shadow: 0 16px 38px rgba(23, 32, 49, 0.085) !important;
+    overflow: hidden;
+    transition:
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 240ms ease,
+        box-shadow 240ms ease;
+}
+
+.github-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 7px;
+    background: linear-gradient(180deg, #216984, #238078);
+}
+
+.github-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(86, 148, 174, 0.58) !important;
+    background: rgba(255, 255, 255, 0.96) !important;
+    box-shadow: 0 22px 48px rgba(23, 32, 49, 0.13) !important;
+}
+
+.github-card > div:first-child {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+}
+
+.github-card .repo-link {
+    color: #121e32 !important;
+    font-size: 20px;
+    font-weight: 690;
+    line-height: 1.25;
+}
+
+.github-card .repo-link strong {
+    font-size: inherit;
+    font-weight: 820;
+}
+
+.github-card .label {
+    padding: 4px 10px;
+    border: 1px solid #bad5e2;
+    border-radius: 7px;
+    background: #eaf4f8 !important;
+    color: #225e78 !important;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.github-card .description {
+    margin-top: 20px;
+    color: #607188;
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.github-card .meta {
+    display: flex;
+    align-items: center;
+    gap: 10px 22px;
+    margin-top: auto;
+    padding-top: 20px;
+    color: #53647a;
+    font-size: 14px;
+}
+
+.github-card .meta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0;
+    background: transparent;
+    color: #53647a;
+}
+
+.github-card .meta a:hover {
+    background: transparent;
+    color: var(--accent);
+}
+
+.github-card .dot {
+    flex: 0 0 auto;
+    background: #216984;
+}
+
+.github-card svg {
+    width: 17px;
+    height: 17px;
+}
+
+@media screen and (max-width: 800px) {
+    .pub,
+    .card-container {
+        grid-template-columns: 1fr;
+    }
+
+    .pub {
+        gap: 16px;
+        min-height: 0;
+        padding: 16px;
+    }
+
+    .pub-left > .intro-img {
+        max-width: 100%;
+        height: 180px;
+    }
+
+    .github-card {
+        min-height: 205px;
+    }
+}
+
+@media screen and (max-width: 520px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .github-card {
+        min-height: 0;
+        padding: 22px 20px 20px 26px !important;
+    }
+
+    .github-card .repo-link {
+        font-size: 18px;
+    }
+
+    .github-card .meta {
+        gap: 10px 16px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pub,
+    .github-card,
+    .pub::after,
+    .github-card::after {
+        transition: none;
+    }
+
+    .pub:hover,
+    .github-card:hover {
+        transform: none;
     }
 }
