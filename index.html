@@ -37,6 +37,9 @@
   <link rel="stylesheet" href="main.css">
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700;8..60,800&display=swap">
 
   <!--[if lt IE 9]>
 <script src="//cdnjs.cloudflare.com/ajax/libs/html5shiv/r29/html5.min.js">
@@ -82,6 +85,8 @@
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript> -->
 <!-- End Google Tag Manager (noscript) -->
 
+    <div id="scroll-progress" aria-hidden="true"></div>
+
     <header class="site-header">
 
   <div class="wrapper">
@@ -109,7 +114,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </header>
 
-  <div id="profile-cover" class="cover shallow-bg img-responsive"> 
+  <div id="profile-cover" class="cover shallow-bg img-responsive">
+    <canvas id="neural-canvas" aria-hidden="true"></canvas>
     <div id="profile-namecard" class="profile-wrapper wrapper-light">
       <div id="my-pic" class="profile-col profile-col-1">
         <img id="profile-avatar" src="images/images/Zhenxinaig.png" alt="Me" class="circle-img border-dark"/>
@@ -123,6 +129,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div id="my-email" class="text-grey-light">
           aikunkun34 [at] gmail [dot] com
+        </div>
+        <div id="my-research-line" aria-label="Research interests">
+          <span class="typing-prefix">Research&nbsp;›</span>
+          <span id="typing-text"></span><span class="typing-caret" aria-hidden="true"></span>
         </div>
 
 	</div>
@@ -214,7 +224,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </h1>
   <div class="bio-body" style="overflow:hidden;">
     <p>
-      I will soon pursue my Ph.D. at the <a href="https://hkust-gz.edu.cn/" target="_blank">Hong Kong University of Science and Technology (Guangzhou)</a>,
+      I am Zhenxin Ai <span class="chinese-name">(艾振欣)</span>. I will soon pursue my Ph.D. at the <a href="https://hkust-gz.edu.cn/" target="_blank">Hong Kong University of Science and Technology (Guangzhou)</a>,
       advised by <a href="https://haiyun-he.github.io/" target="_blank">Assistant Prof. Haiyun He</a>.
       I received my B.Eng. in Artificial Intelligence from <a href="https://www.jxust.edu.cn/" target="_blank">Jiangxi University of Science and Technology</a>,
       where I was advised by <a href="https://ie.jxust.edu.cn/info/1094/8189.htm" target="_blank">Prof. Huilan Luo</a>.
@@ -372,11 +382,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="pub-list">
 
     <!-- PASA -->
-    <div class="pub" data-selected="true">
+    <div class="pub pub-conference" data-selected="true" data-year="2026">
       <div class="pub-left" data-venue="ICML 2026">
         <img class="intro-img frame" src="https://arxiv.org/html/2605.10977v1/x2.png" alt="PASA">
       </div>
       <div class="pub-right">
+        <div class="pub-eyebrow">
+          <span class="pub-kind">Conference</span>
+          <span class="pub-rank">CCF A</span>
+        </div>
         <div class="title">
           PASA: A Principled Embedding-Space Watermarking Approach for LLM-Generated Text under Semantic-Invariant Attacks
         </div>
@@ -397,11 +411,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
 
     <!-- Niagara -->
-    <div class="pub" data-selected="true">
+    <div class="pub pub-journal" data-selected="true" data-year="2025">
       <div class="pub-left" data-venue="TCSVT 2025">
         <img class="intro-img frame" src="https://arxiv.org/html/2503.12553v2/x27.png" alt="Niagara">
       </div>
       <div class="pub-right">
+        <div class="pub-eyebrow">
+          <span class="pub-kind">Journal</span>
+          <span class="pub-rank">CCF B</span>
+        </div>
         <div class="title">
           Niagara: Normal-Integrated Geometric Affine Field for Scene Reconstruction from a Single View
         </div>
@@ -417,16 +435,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           <a class="tag" href="https://ieeexplore.ieee.org/document/11299106" target="_blank">Paper</a>
           <a class="tag" href="https://ai-kunkun.github.io/Niagara_page/" target="_blank">Page</a>
           <a class="tag" href="https://github.com/xianzuwu/Niagara" target="_blank">Code</a>
+          <a class="tag tag-media" href="https://mp.weixin.qq.com/s/W9nvpQwYrLRO_NipOMNdcA" target="_blank"><i class="fa fa-newspaper-o" aria-hidden="true"></i>&nbsp;量子位</a>
         </div>
       </div>
     </div>
 
     <!-- LiteSalNet -->
-    <div class="pub" data-selected="true">
+    <div class="pub pub-journal" data-selected="true" data-year="2025">
       <div class="pub-left" data-venue="TGRS 2025">
         <img class="intro-img frame" src="images/images/LiteSal.png" alt="LiteSalNet">
       </div>
       <div class="pub-right">
+        <div class="pub-eyebrow">
+          <span class="pub-kind">Journal</span>
+          <span class="pub-rank">CCF B</span>
+        </div>
         <div class="title">
           A Lightweight Multi-Stream Framework for Salient Object Detection in Optical Remote Sensing
         </div>
@@ -448,15 +471,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   </div>
 </div>
-<div class="wrapper">
-  <div id="codebase" class="bio">
-    <div class="bio-body" style="overflow:hidden;">
-      <h1 class="md-heading text-left">
-        <i class="fa fa-tasks" aria-hidden="true"></i>
-        GitHub
-      </h1>  
+<div id="codebase" class="bio">
+  <div class="bio-body" style="overflow:hidden;">
+    <h1 class="md-heading text-left">
+      <i class="fa fa-github" aria-hidden="true"></i>
+      GitHub
+    </h1>  
 
-      <div class="card-container">
+    <div class="card-container">
 
         <!-- PASA -->
         <div class="github-card">
@@ -581,8 +603,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           </div>
         </div>
 
-      </div> <!-- /card-container -->
-    </div>
+    </div> <!-- /card-container -->
   </div>
 </div>
 
@@ -602,6 +623,25 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     return (n/1000000).toFixed(n % 1000000 === 0 ? 0 : 1).replace(/\.0$/, '') + 'M';
   }
 
+  function animateCount(node, target) {
+    if (!node) return;
+    if (typeof target !== 'number') { node.textContent = '–'; return; }
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduceMotion || target === 0 || !window.requestAnimationFrame) {
+      node.textContent = formatNum(target);
+      return;
+    }
+    var start = null, duration = 900;
+    function frame(ts) {
+      if (start === null) start = ts;
+      var p = Math.min((ts - start) / duration, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      node.textContent = formatNum(Math.round(target * eased));
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
   repos.forEach(async ({ owner, name, starEl, forkEl }) => {
     const starNode = document.getElementById(starEl);
     const forkNode = document.getElementById(forkEl);
@@ -609,8 +649,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       const res = await fetch(`https://api.github.com/repos/${owner}/${name}`);
       if (!res.ok) throw new Error('GitHub API error: ' + res.status);
       const data = await res.json();
-      if (starNode) starNode.textContent = formatNum(data.stargazers_count);
-      if (forkNode) forkNode.textContent = formatNum(data.forks_count);
+      animateCount(starNode, data.stargazers_count);
+      animateCount(forkNode, data.forks_count);
     } catch (e) {
       // Keep the default placeholder if the GitHub API request fails.
       // Optional: console.warn(e);
@@ -832,19 +872,37 @@ jQuery(document).ready(function() {
   ga('send', 'pageview');
 </script>
 -->
-<footer class="site-footer">
+<footer class="site-footer fancy-footer">
+  <div class="footer-accent" aria-hidden="true"></div>
   <div class="wrapper">
-    <div class="footer-col-wrapper footer-row">
+    <div class="footer-grid">
 
-      <!-- Left: email -->
-      <div class="footer-col footer-col-1">
-        <p style="margin:0 0 8px 0;">Personal Email:<br>
-          <a href="mailto:aikunkun34@gmail.com">aikunkun34 [at] gmail [dot] com</a>
+      <!-- Left: identity -->
+      <div class="footer-about">
+        <div class="footer-name">Zhenxin Ai</div>
+        <p class="footer-tagline">
+          Incoming Ph.D. student at HKUST(GZ), working on watermarking for
+          multimodal large language models and world models.
         </p>
+        <div class="footer-social">
+          <a href="https://scholar.google.com/citations?hl=en&user=NOuBBWcAAAAJ" target="_blank" aria-label="Google Scholar" title="Google Scholar">
+            <i class="ai ai-google-scholar"></i>
+          </a>
+          <a href="https://github.com/ai-kunkun" target="_blank" aria-label="GitHub" title="GitHub">
+            <i class="fa fa-github"></i>
+          </a>
+          <a href="work/zhenxin_ai_cv.pdf" target="_blank" aria-label="CV" title="Curriculum Vitae">
+            <i class="ai ai-cv"></i>
+          </a>
+          <a href="mailto:aikunkun34@gmail.com" aria-label="Email" title="Email">
+            <i class="fa fa-envelope"></i>
+          </a>
+        </div>
+        <a class="footer-mail" href="mailto:aikunkun34@gmail.com">aikunkun34 [at] gmail [dot] com</a>
       </div>
 
       <!-- Center: visitor map -->
-      <div class="footer-col footer-col-2 footer-col-map">
+      <div class="footer-map">
         <div class="footer-visitor-map" aria-label="Visitor map">
           <script
             type="text/javascript"
@@ -857,37 +915,17 @@ jQuery(document).ready(function() {
         </div>
       </div>
 
-      <!-- Right: counter and credit text -->
-      <div class="footer-col footer-col-3" style="text-align:right;">
-        <div class="visitor-wrap" style="margin-bottom:6px;font-size:14px;">
-          🌍 <span id="visit-count">0</span>
-        </div>
-        <p class="text" style="margin:0;">
-          Last updated: May, 2026.<br>
-          The style of this website is borrowed from
-          <a href="https://leoyuan.site/" target="_blank">Zeqing Yuan's</a>.<br>
-          Background photo:
-          <a href="https://commons.wikimedia.org/wiki/File:Aerial_View_of_Phase_I,_HKUST(GZ)_20220827.jpg" target="_blank">Wikimedia Commons</a>.
-        </p>
+      <!-- Right: meta -->
+      <div class="footer-meta">
+        <p><i class="fa fa-clock-o" aria-hidden="true"></i> Last updated: June 2026</p>
+        <p>Background photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_View_of_Phase_I,_HKUST(GZ)_20220827.jpg" target="_blank">Wikimedia Commons</a></p>
       </div>
 
     </div>
+
+    <div class="footer-bottom">© 2026 Zhenxin Ai</div>
   </div>
 </footer>
-
-
-<script>
-(function(){
-  var el = document.getElementById('visit-count');
-  if (!el) return;
-  var u = (location.origin || (location.protocol + '//' + location.host)).replace(/\/$/,'');
-  var api = 'https://api.countapi.xyz/hit/' + encodeURIComponent(u) + '/visits';
-  fetch(api)
-    .then(function(r){ return r.ok ? r.json() : Promise.reject(r.status); })
-    .then(function(data){ el.textContent = data && data.value ? data.value : '—'; })
-    .catch(function(){ el.textContent = '—'; });
-})();
-</script>
 
 <script>
 (function () {
@@ -927,73 +965,201 @@ jQuery(document).ready(function() {
 })();
 </script>
 
-<style>
-/* Footer visitor map: override the original floated footer columns so the map is not clipped. */
-.footer-row{
-  display: grid !important;
-  grid-template-columns: minmax(220px, 1fr) minmax(320px, 420px) minmax(260px, 1fr);
-  align-items: center;
-  column-gap: 24px;
-  background: #fff;
-  border: 1px solid #dce5ef;
-  box-shadow: 0 10px 28px rgba(24, 33, 47, 0.07);
-  padding: 18px 20px;
-  border-radius: 8px;
-  overflow: visible;
-}
-.footer-row .footer-col{
-  float: none !important;
-  width: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  box-sizing: border-box;
-}
-.footer-col-map{
-  min-width: 320px;
-  display: flex !important;
-  justify-content: center;
-  align-items: center;
-  overflow: visible;
-}
-.footer-visitor-map{
-  width: 360px;
-  max-width: 100%;
-  min-height: 180px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  overflow: visible;
-}
-.footer-visitor-map iframe,
-.footer-visitor-map img,
-.footer-visitor-map canvas,
-.footer-visitor-map object,
-.footer-visitor-map embed{
-  max-width: 100% !important;
-}
-.visitor-wrap{
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 6px;
-}
-@media (max-width: 900px){
-  .footer-row{
-    grid-template-columns: 1fr;
-    row-gap: 14px;
-    text-align: center;
+<a href="#" id="back-to-top" aria-label="Back to top"><i class="fa fa-arrow-up" aria-hidden="true"></i></a>
+
+<script>
+(function () {
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Scroll progress bar ---------- */
+  var progress = document.getElementById('scroll-progress');
+  function updateProgress() {
+    if (!progress) return;
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - doc.clientHeight;
+    var ratio = max > 0 ? (window.pageYOffset || doc.scrollTop || 0) / max : 0;
+    progress.style.transform = 'scaleX(' + Math.min(Math.max(ratio, 0), 1) + ')';
   }
-  .footer-col-map{
-    min-width: 0;
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  window.addEventListener('resize', updateProgress);
+  updateProgress();
+
+  /* ---------- Back to top ---------- */
+  var topBtn = document.getElementById('back-to-top');
+  if (topBtn) {
+    window.addEventListener('scroll', function () {
+      topBtn.classList.toggle('is-shown', (window.pageYOffset || 0) > 420);
+    }, { passive: true });
+    topBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
   }
-  .footer-col-3{
-    text-align: center !important;
+
+  /* ---------- Scrollspy: highlight current section in the nav ---------- */
+  var navLinks = document.querySelectorAll('.site-nav .trigger .page-link');
+  var idToLink = {};
+  var spySections = [];
+  navLinks.forEach(function (link) {
+    var id = (link.getAttribute('href') || '').slice(1);
+    var section = id && document.getElementById(id);
+    if (section) {
+      idToLink[id] = link;
+      spySections.push(section);
+    }
+  });
+  if ('IntersectionObserver' in window && spySections.length) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (l) { l.classList.remove('nav-active'); });
+        var link = idToLink[entry.target.id];
+        if (link) link.classList.add('nav-active');
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    spySections.forEach(function (s) { spy.observe(s); });
   }
-  .visitor-wrap{
-    justify-content: center !important;
+
+  /* ---------- Typewriter: research interests ---------- */
+  var typingEl = document.getElementById('typing-text');
+  if (typingEl) {
+    var phrases = [
+      'Watermarking for LLMs',
+      'Multimodal Large Language Models',
+      'World Models',
+      'Computer Vision'
+    ];
+    if (reduceMotion) {
+      typingEl.textContent = phrases[0];
+    } else {
+      var pi = 0, ci = 0, deleting = false;
+      (function tick() {
+        var word = phrases[pi];
+        ci += deleting ? -1 : 1;
+        typingEl.textContent = word.slice(0, ci);
+        var delay = deleting ? 32 : 72;
+        if (!deleting && ci === word.length) {
+          delay = 2100;
+          deleting = true;
+        } else if (deleting && ci === 0) {
+          deleting = false;
+          pi = (pi + 1) % phrases.length;
+          delay = 420;
+        }
+        setTimeout(tick, delay);
+      })();
+    }
   }
-}
-</style>
+
+  /* ---------- Neural-network particles over the cover photo ---------- */
+  var canvas = document.getElementById('neural-canvas');
+  var cover = document.getElementById('profile-cover');
+  if (canvas && cover && canvas.getContext && !reduceMotion) {
+    var ctx = canvas.getContext('2d');
+    var nodes = [];
+    var w = 0, h = 0;
+    var rafId = null, running = false, coverVisible = true;
+    var LINK_DIST = 135;
+
+    function makeNode() {
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 0.36,
+        vy: (Math.random() - 0.5) * 0.36,
+        r: 1 + Math.random() * 1.6
+      };
+    }
+
+    function resize() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = cover.clientWidth;
+      h = cover.clientHeight;
+      canvas.width = w * dpr;
+      canvas.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var target = Math.max(24, Math.min(64, Math.round(w / 26)));
+      while (nodes.length < target) nodes.push(makeNode());
+      nodes.length = target;
+    }
+
+    function step() {
+      ctx.clearRect(0, 0, w, h);
+      var i, j, n;
+      for (i = 0; i < nodes.length; i++) {
+        n = nodes[i];
+        n.x += n.vx;
+        n.y += n.vy;
+        if (n.x < -12) n.x = w + 12; else if (n.x > w + 12) n.x = -12;
+        if (n.y < -12) n.y = h + 12; else if (n.y > h + 12) n.y = -12;
+      }
+      ctx.lineWidth = 1;
+      for (i = 0; i < nodes.length; i++) {
+        for (j = i + 1; j < nodes.length; j++) {
+          var dx = nodes[i].x - nodes[j].x;
+          var dy = nodes[i].y - nodes[j].y;
+          var d2 = dx * dx + dy * dy;
+          if (d2 < LINK_DIST * LINK_DIST) {
+            var alpha = 0.32 * (1 - Math.sqrt(d2) / LINK_DIST);
+            ctx.strokeStyle = 'rgba(255,255,255,' + alpha.toFixed(3) + ')';
+            ctx.beginPath();
+            ctx.moveTo(nodes[i].x, nodes[i].y);
+            ctx.lineTo(nodes[j].x, nodes[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      ctx.fillStyle = 'rgba(255,255,255,0.78)';
+      for (i = 0; i < nodes.length; i++) {
+        n = nodes[i];
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      rafId = requestAnimationFrame(step);
+    }
+
+    function start() {
+      if (!running) {
+        running = true;
+        rafId = requestAnimationFrame(step);
+      }
+    }
+    function stop() {
+      running = false;
+      if (rafId) cancelAnimationFrame(rafId);
+    }
+    function maybeStart() {
+      if (coverVisible && !document.hidden) start(); else stop();
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    document.addEventListener('visibilitychange', maybeStart);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        coverVisible = entries[0].isIntersecting;
+        maybeStart();
+      }).observe(cover);
+    }
+    maybeStart();
+  }
+})();
+</script>
+
+<script>
+(function () {
+  if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+
+  document.querySelectorAll('.pub, .github-card').forEach(function (card) {
+    card.addEventListener('pointermove', function (event) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--spot-x', (event.clientX - rect.left) + 'px');
+      card.style.setProperty('--spot-y', (event.clientY - rect.top) + 'px');
+    });
+  });
+})();
+</script>
 
 </body>
 </html>
