@@ -3093,7 +3093,7 @@ body {
 .deep-bg {
     background-image:
         linear-gradient(90deg, rgba(10, 24, 38, 0.56), rgba(10, 24, 38, 0.18) 54%, rgba(10, 24, 38, 0.04)),
-        url("https://upload.wikimedia.org/wikipedia/commons/1/13/Aerial_View_of_Phase_I%2C_HKUST%28GZ%29_20220827.jpg");
+        url("images/images/background/hkust-gz-aerial-2026.jpg");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center 43%;
@@ -3417,6 +3417,281 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .pub:hover {
         animation: none;
+    }
+}
+
+/* ===== Final academic refinement: clearer hierarchy and calmer spacing ===== */
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 64px;
+}
+
+.site-brand {
+    display: inline-flex;
+    align-items: center;
+    flex: 0 0 auto;
+    gap: 10px;
+    color: #14253a !important;
+    text-decoration: none;
+}
+
+.site-brand-mark {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(37, 93, 119, 0.22);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #ffffff, #e8f3f6);
+    color: #1d6077;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(23, 32, 49, 0.07);
+}
+
+.site-brand-name {
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+}
+
+.site-nav {
+    float: none;
+    margin-left: auto;
+}
+
+.site-nav .trigger {
+    flex-wrap: nowrap;
+}
+
+.cover {
+    height: 410px;
+    border-bottom: 1px solid rgba(196, 214, 226, 0.86);
+}
+
+.shallow-bg,
+.deep-bg {
+    background-position: center 54%;
+}
+
+#profile-cover::before {
+    background:
+        linear-gradient(90deg, rgba(6, 19, 31, 0.56), rgba(6, 19, 31, 0.2) 56%, rgba(6, 19, 31, 0.05)),
+        linear-gradient(180deg, rgba(10, 23, 37, 0.05), rgba(10, 23, 37, 0.18));
+}
+
+.profile-wrapper {
+    top: 72px;
+    padding: 28px 32px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.89);
+    box-shadow: 0 24px 64px rgba(9, 23, 38, 0.22);
+}
+
+#my-name {
+    font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+    font-size: 38px;
+    font-weight: 780;
+    letter-spacing: -0.025em;
+}
+
+#my-title {
+    color: #294257;
+    font-weight: 600;
+}
+
+.page-content {
+    padding-top: 58px;
+}
+
+#bio,
+#news,
+#timeline,
+#publications,
+#codebase {
+    margin-bottom: 64px;
+    scroll-margin-top: 88px;
+}
+
+.md-heading {
+    margin-bottom: 12px;
+    color: #173c54;
+    font-size: 27px;
+    letter-spacing: -0.02em;
+}
+
+.section-lede {
+    margin: -5px 0 22px;
+    color: #718095;
+    font-size: 14px;
+}
+
+.bio-intro {
+    margin: 0;
+    padding: 2px 0 2px 20px;
+    border-left: 4px solid #2d776f;
+    color: #33465b;
+    font-size: 16px;
+    line-height: 1.82;
+}
+
+.bio-grid {
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.bio-panel {
+    padding: 18px 20px !important;
+    border: 1px solid rgba(205, 219, 230, 0.9) !important;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.66) !important;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.bio-panel:hover {
+    transform: translateY(-2px);
+    border-color: rgba(89, 147, 169, 0.55) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.bio-panel h3 {
+    margin-top: 0;
+    color: #1e5268;
+}
+
+.news-list {
+    padding: 4px 0 !important;
+}
+
+.news-item {
+    padding: 11px 12px !important;
+}
+
+.news-item:first-child {
+    border-left: 3px solid #2d776f;
+    border-radius: 10px;
+    background: linear-gradient(90deg, rgba(45, 119, 111, 0.09), rgba(45, 119, 111, 0.015));
+}
+
+.timeline-body {
+    gap: 14px;
+}
+
+.timeline-brief .timeline-item,
+.timeline-brief .timeline-item:nth-child(odd),
+.timeline-brief .timeline-item:nth-child(even) {
+    padding: 18px 22px 18px 24px !important;
+    border: 1px solid rgba(205, 219, 230, 0.9) !important;
+    border-left: 4px solid #236e89 !important;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72) !important;
+    box-shadow: 0 10px 28px rgba(23, 32, 49, 0.055) !important;
+}
+
+.timeline-brief .timeline-item:first-child {
+    border-left-color: #2d776f !important;
+    background: linear-gradient(100deg, rgba(235, 247, 244, 0.92), rgba(255, 255, 255, 0.76)) !important;
+}
+
+.timeline-brief .timeline-item::before,
+.timeline-brief .timeline-item:nth-child(odd)::before,
+.timeline-brief .timeline-item:nth-child(even)::before {
+    display: none !important;
+}
+
+.timeline-title {
+    color: #1b3348;
+    font-family: "Source Serif 4", Georgia, serif;
+    font-size: 17px;
+}
+
+.timeline-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+
+.timeline-tags span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 25px;
+    padding: 2px 9px;
+    border: 1px solid rgba(37, 93, 119, 0.18);
+    border-radius: 999px;
+    background: #edf5f8;
+    color: #225d76;
+    font-size: 12px;
+    font-weight: 720;
+}
+
+@media screen and (max-width: 920px) {
+    .site-brand-name {
+        display: none;
+    }
+
+    .site-nav .page-link {
+        padding-right: 9px;
+        padding-left: 9px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .header-inner {
+        justify-content: center;
+        gap: 0;
+    }
+
+    .site-brand {
+        display: none;
+    }
+
+    .site-nav {
+        margin-left: 0;
+    }
+
+    .site-nav .trigger {
+        flex-wrap: wrap;
+    }
+
+    .cover {
+        min-height: 540px;
+    }
+
+    .profile-wrapper {
+        padding: 24px 20px;
+        border-radius: 16px;
+    }
+
+    #my-name {
+        font-size: 32px;
+    }
+
+    .page-content {
+        padding-top: 42px;
+    }
+
+    #bio,
+    #news,
+    #timeline,
+    #publications,
+    #codebase {
+        margin-bottom: 50px;
+    }
+
+    .md-heading {
+        font-size: 23px;
+    }
+
+    .bio-intro {
+        padding-left: 15px;
+        font-size: 15px;
     }
 }
 
@@ -5250,5 +5525,90 @@ body {
     .pub:hover,
     .github-card:hover {
         transform: none;
+    }
+}
+
+/* Keep the final refinement above later legacy cascade layers. */
+#bio,
+#news,
+#timeline,
+#publications,
+#codebase {
+    margin-bottom: 64px;
+    scroll-margin-top: 88px;
+}
+
+.md-heading {
+    margin-bottom: 12px;
+    color: #173c54;
+    font-size: 27px;
+    letter-spacing: -0.02em;
+}
+
+.section-lede {
+    margin: -5px 0 22px;
+    color: #718095;
+    font-size: 14px;
+}
+
+.bio-panel {
+    padding: 18px 20px !important;
+    border: 1px solid rgba(205, 219, 230, 0.9) !important;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.66) !important;
+    transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.bio-panel:hover {
+    transform: translateY(-2px);
+    border-color: rgba(89, 147, 169, 0.55) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+}
+
+.news-list {
+    padding: 4px 0 !important;
+}
+
+.news-item {
+    padding: 11px 12px !important;
+}
+
+.news-item:first-child {
+    border-left: 3px solid #2d776f;
+    border-radius: 10px;
+    background: linear-gradient(90deg, rgba(45, 119, 111, 0.09), rgba(45, 119, 111, 0.015));
+}
+
+.timeline-body {
+    gap: 14px;
+}
+
+.timeline-brief .timeline-item,
+.timeline-brief .timeline-item:nth-child(odd),
+.timeline-brief .timeline-item:nth-child(even) {
+    padding: 18px 22px 18px 24px !important;
+    border: 1px solid rgba(205, 219, 230, 0.9) !important;
+    border-left: 4px solid #236e89 !important;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.72) !important;
+    box-shadow: 0 10px 28px rgba(23, 32, 49, 0.055) !important;
+}
+
+.timeline-brief .timeline-item:first-child {
+    border-left-color: #2d776f !important;
+    background: linear-gradient(100deg, rgba(235, 247, 244, 0.92), rgba(255, 255, 255, 0.76)) !important;
+}
+
+@media screen and (max-width: 600px) {
+    #bio,
+    #news,
+    #timeline,
+    #publications,
+    #codebase {
+        margin-bottom: 50px;
+    }
+
+    .md-heading {
+        font-size: 23px;
     }
 }

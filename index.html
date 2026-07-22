@@ -95,7 +95,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <header class="site-header">
 
-  <div class="wrapper">
+  <div class="wrapper header-inner">
+<a class="site-brand" href="#profile-cover" aria-label="Back to the top">
+  <span class="site-brand-mark" aria-hidden="true">ZA</span>
+  <span class="site-brand-name">Zhenxin Ai</span>
+</a>
 <nav class="site-nav">
   <a href="#" class="menu-icon">
     <svg viewBox="0 0 18 15">
@@ -111,8 +115,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <a class="page-link" href="#timeline"><b>Experiences</b></a>
     <a class="page-link" href="#publications"><b>Publications</b></a>
     <a class="page-link" href="#codebase"><b>GitHub</b></a>
-    <a class="page-link" href="#awards"><b>Honors & Awards</b></a>
-    <a class="page-link" href="#academicservices"><b>Academic Services </b></a>
     <!--<a class="page-link" href="#otherprojects">Projects</a>-->
     <!-- Button for Posts -->
   </div>
@@ -131,7 +133,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           Zhenxin Ai<br>
         </div>
         <div id="my-title" class="text-grey">
-          Incoming Ph.D. Student, HKUST(GZ)
+          Incoming Ph.D. Student · HKUST(GZ)
         </div>
         <div id="my-email" class="text-grey-light">
           aikunkun34 [at] gmail [dot] com
@@ -143,27 +145,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 	</div>
         <div class="social-media">
-          <a href="https://scholar.google.com/citations?hl=en&user=NOuBBWcAAAAJ" target="_blank" class="icon-button linkedin">
+          <a href="https://scholar.google.com/citations?hl=en&user=NOuBBWcAAAAJ" target="_blank" rel="noopener noreferrer" class="icon-button linkedin" aria-label="Google Scholar" title="Google Scholar">
           <i class="ai ai-google-scholar-square icon-linkedin"></i>
             <span></span>
           </a>
 
-          <a href="https://github.com/ai-kunkun" target="_blank" class="icon-button github">
+          <a href="https://github.com/ai-kunkun" target="_blank" rel="noopener noreferrer" class="icon-button github" aria-label="GitHub" title="GitHub">
             <i class="fa fa-github icon-github"></i>
             <span></span>
           </a>
 
-          <a href="https://ai-kunkun.github.io/" target="_blank" class="icon-button linkedin">
-            <i class="fa fa-linkedin icon-linkedin"></i>
-            <span></span>
-          </a>
-         
-          <a href="work/zhenxin_ai_cv.pdf" target="_blank" class="icon-button github">
+          <a href="work/zhenxin_ai_cv.pdf" target="_blank" rel="noopener noreferrer" class="icon-button github" aria-label="Curriculum Vitae" title="Curriculum Vitae">
             <i class="ai ai-cv icon-github"></i>
             <span></span>
           </a>
 
-          <a href="mailto:aikunkun34@gmail.com" target="_blank" class="icon-button linkedin">
+          <a href="mailto:aikunkun34@gmail.com" class="icon-button linkedin" aria-label="Email" title="Email">
             <i class="fa fa-envelope icon-linkedin"></i>
             <span></span>
           </a>
@@ -229,7 +226,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     About
   </h1>
   <div class="bio-body" style="overflow:hidden;">
-    <p>
+    <p class="bio-intro">
       I am Zhenxin Ai <span class="chinese-name">(艾振欣)</span>. I will soon pursue my Ph.D. at the <a href="https://hkust-gz.edu.cn/" target="_blank">Hong Kong University of Science and Technology (Guangzhou)</a>,
       advised by <a href="https://haiyun-he.github.io/" target="_blank">Assistant Prof. Haiyun He</a>.
       I received my B.Eng. in Artificial Intelligence from <a href="https://www.jxust.edu.cn/" target="_blank">Jiangxi University of Science and Technology</a>,
@@ -239,7 +236,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       My research interests include <span class="research-highlight">watermarking for multimodal large language models</span> and <span class="research-highlight">world models</span>.
       I am always open to related collaborations. If you are interested in discussing potential projects, please feel free to contact me via
       <a href="mailto:aikunkun34@gmail.com" target="_blank">email</a>.
-      <span class="about-highlight">I will be attending <a href="https://2026.ieee-isit.org/" target="_blank">ISIT 2026</a> and <a href="https://icml.cc/Conferences/2026" target="_blank">ICML 2026</a>, and I look forward to meeting you in person there.</span>
       <br>
     </p>
 <div class="bio-grid">
@@ -278,6 +274,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <i class="fa fa-fire" aria-hidden="true"></i>
     News
   </h1>
+  <p class="section-lede">Recent research milestones and academic updates.</p>
 
   <ul class="news-list">
     <li class="news-item">
@@ -313,6 +310,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <i class="fa fa-tasks" aria-hidden="true"></i>
     Experiences
   </h1>
+  <p class="section-lede">Research, engineering, and academic experience.</p>
 
   <div class="timeline-body">
 
@@ -341,7 +339,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       </div>
       <div class="timeline-desc">
         <div class="timeline-host">
-          Focus: Large Language Model Inference and Hallucination
+          Focus: LLM post-training and fine-tuning
+        </div>
+        <div class="timeline-tags" aria-label="Training infrastructure">
+          <span>8 nodes × 8 GPUs</span>
+          <span>NVIDIA A800</span>
         </div>
       </div>
     </div>
@@ -384,6 +386,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <i class="fa fa-file" aria-hidden="true"></i>
     Publications
   </h1>
+  <p class="section-lede">Selected peer-reviewed research in trustworthy AI and computer vision.</p>
 
   <div class="pub-list">
 
@@ -760,32 +763,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     font-weight: bold;
   }
 </style>
-<div class="wrapper">
-  <div id="awards" class="bio">
-    <h1 class="md-heading text-left">
-      <i class="fa fa-tasks" aria-hidden="true"></i>
-      Selected Honors & Awards
-    </h1>
-    <ul class="placeholder-list">
-      <li><em>Coming Soon...</em></li>
-    </ul>
-  </div>
-</div>
-
-<div class="wrapper">
-  <div id="academicservices" class="bio">
-    <div class="bio-body" style="overflow:hidden;">
-      <h1 class="md-heading text-left">
-        <i class="fa fa-tasks" aria-hidden="true"></i>
-        Academic Services
-      </h1>  
-      <ul class="placeholder-list">
-        <li><em>Coming Soon...</em></li>
-      </ul>
-    </div>
-  </div>
-</div>
-
 <!-- 
 <div class="wrapper">
   <div id="academicservices" class="bio">
@@ -951,7 +928,7 @@ jQuery(document).ready(function() {
       <!-- Right: meta -->
       <div class="footer-meta">
         <p><i class="fa fa-clock-o" aria-hidden="true"></i> Last updated: July 2026</p>
-        <p>Background photo: <a href="https://commons.wikimedia.org/wiki/File:Aerial_View_of_Phase_I,_HKUST(GZ)_20220827.jpg" target="_blank">Wikimedia Commons</a></p>
+        <p>Background photo: <a href="https://www.hkust-gz.edu.cn/campus-life/photo-gallery/" target="_blank" rel="noopener noreferrer">HKUST(GZ) Official Photo Gallery</a></p>
       </div>
 
     </div>
