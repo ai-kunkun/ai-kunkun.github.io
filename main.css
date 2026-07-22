@@ -3092,8 +3092,8 @@ body {
 .shallow-bg,
 .deep-bg {
     background-image:
-        linear-gradient(90deg, rgba(10, 24, 38, 0.56), rgba(10, 24, 38, 0.18) 54%, rgba(10, 24, 38, 0.04)),
-        url("images/images/background/hkust-gz-admin-building.jpg?v=20260722");
+        linear-gradient(90deg, rgba(18, 48, 61, 0.08), rgba(18, 48, 61, 0.025) 58%, rgba(255, 255, 255, 0.015)),
+        url("images/images/background/hkust-gz-campus-aerial.jpg?v=20260722-2");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center 43%;
@@ -3482,8 +3482,8 @@ body {
 
 #profile-cover::before {
     background:
-        linear-gradient(90deg, rgba(6, 19, 31, 0.56), rgba(6, 19, 31, 0.2) 56%, rgba(6, 19, 31, 0.05)),
-        linear-gradient(180deg, rgba(10, 23, 37, 0.05), rgba(10, 23, 37, 0.18));
+        linear-gradient(90deg, rgba(15, 43, 56, 0.10), rgba(15, 43, 56, 0.025) 58%, rgba(255, 255, 255, 0)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.015), rgba(17, 45, 57, 0.075));
 }
 
 .profile-wrapper {
