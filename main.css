@@ -3093,7 +3093,7 @@ body {
 .deep-bg {
     background-image:
         linear-gradient(90deg, rgba(10, 24, 38, 0.56), rgba(10, 24, 38, 0.18) 54%, rgba(10, 24, 38, 0.04)),
-        url("images/images/background/hkust-gz-aerial-2026.jpg");
+        url("images/images/background/hkust-gz-admin-building.jpg?v=20260722");
     background-size: cover;
     background-repeat: no-repeat;
     background-position: center 43%;
@@ -5610,5 +5610,86 @@ body {
 
     .md-heading {
         font-size: 23px;
+    }
+}
+
+/* Experiences: connect each card to a clear chronological rail. */
+.timeline-body {
+    position: relative;
+    display: grid;
+    gap: 18px;
+    padding-left: 46px;
+}
+
+.timeline-body::before {
+    content: "";
+    position: absolute;
+    top: 30px;
+    bottom: 30px;
+    left: 15px;
+    display: block !important;
+    width: 2px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #2d776f 0%, #2b7187 52%, #9bb6c3 100%);
+}
+
+.timeline-brief .timeline-item,
+.timeline-brief .timeline-item:nth-child(odd),
+.timeline-brief .timeline-item:nth-child(even) {
+    position: relative;
+    border-left: 1px solid rgba(205, 219, 230, 0.9) !important;
+}
+
+.timeline-brief .timeline-item::before,
+.timeline-brief .timeline-item:nth-child(odd)::before,
+.timeline-brief .timeline-item:nth-child(even)::before {
+    content: "";
+    position: absolute;
+    top: 27px;
+    left: -39px;
+    z-index: 2;
+    display: block !important;
+    width: 14px;
+    height: 14px;
+    border: 3px solid #f5fafb;
+    border-radius: 50%;
+    background: #2b7187;
+    box-shadow: 0 0 0 2px #79a6b4, 0 5px 12px rgba(25, 77, 95, 0.18);
+    animation: none;
+}
+
+.timeline-brief .timeline-item::after {
+    content: "";
+    position: absolute;
+    top: 35px;
+    left: -25px;
+    width: 25px;
+    height: 2px;
+    background: #a5bdc8;
+}
+
+.timeline-brief .timeline-item:first-child::before {
+    background: #2d776f;
+    box-shadow: 0 0 0 2px #6fa99f, 0 5px 14px rgba(30, 109, 98, 0.22);
+}
+
+@media screen and (max-width: 600px) {
+    .timeline-body {
+        padding-left: 34px;
+    }
+
+    .timeline-body::before {
+        left: 10px;
+    }
+
+    .timeline-brief .timeline-item::before,
+    .timeline-brief .timeline-item:nth-child(odd)::before,
+    .timeline-brief .timeline-item:nth-child(even)::before {
+        left: -31px;
+    }
+
+    .timeline-brief .timeline-item::after {
+        left: -17px;
+        width: 17px;
     }
 }
