@@ -29,8 +29,14 @@
 	<!-- <meta name="google-site-verification" content="u_--0s_Uw50r4zCgRrzltkmFhNCduYOJwPGlKVTuNJU" /> -->
 
   <title>Zhenxin Ai</title>
-  <meta name="description" lang="en" content="Academic homepage for Zhenxin Ai">
-  <meta name="keywords" lang="en" content="Zhenxin Ai" />
+  <meta name="description" lang="en" content="Zhenxin Ai — research in trustworthy AI, generative AI watermarking, and 3D vision.">
+  <meta name="keywords" lang="en" content="Zhenxin Ai, trustworthy AI, AI watermarking, computer vision, 3D vision">
+  <link rel="canonical" href="https://ai-kunkun.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zhenxin Ai — Research Homepage">
+  <meta property="og:description" content="Research in trustworthy AI, generative AI watermarking, and 3D vision.">
+  <meta property="og:url" content="https://ai-kunkun.github.io/">
+  <meta name="twitter:card" content="summary">
   
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%F0%9F%8C%9F%3C/text%3E%3C/svg%3E">
@@ -476,17 +482,43 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <h1 class="md-heading text-left">
       <i class="fa fa-github" aria-hidden="true"></i>
       GitHub
-    </h1>  
+    </h1>
+    <p class="section-lede">Selected research code and open resources.</p>
 
-    <div class="card-container">
+    <div class="card-container" role="list">
+
+        <!-- Watermarking arXiv Daily -->
+        <article class="github-card github-card--featured" role="listitem">
+          <div>
+            <a class="repo-link" href="https://github.com/ai-kunkun/Watermarking-arxiv-daily" target="_blank" rel="noopener noreferrer">
+              ai-kunkun/<strong>Watermarking-arxiv-daily</strong>
+            </a>
+            <span class="label label--resource">Living Resource</span>
+          </div>
+          <div class="description">
+            An automatically updated, category-aware index of recent watermarking papers from arXiv, with first-figure previews and daily additions.
+          </div>
+          <div class="meta">
+            <div class="dot"></div>
+            <div>Python</div>
+            <a href="https://github.com/ai-kunkun/Watermarking-arxiv-daily/stargazers" target="_blank" rel="noopener noreferrer" aria-label="Stars for Watermarking arXiv Daily">
+              <i class="fa fa-star" aria-hidden="true"></i>
+              Star &nbsp; <span id="star-watermarking">–</span>
+            </a>
+            <a href="https://github.com/ai-kunkun/Watermarking-arxiv-daily/network/members" target="_blank" rel="noopener noreferrer" aria-label="Forks for Watermarking arXiv Daily">
+              <i class="fa fa-code-fork" aria-hidden="true"></i>
+              Fork &nbsp; <span id="fork-watermarking">–</span>
+            </a>
+          </div>
+        </article>
 
         <!-- PASA -->
-        <div class="github-card">
+        <article class="github-card" role="listitem">
           <div>
             <a class="repo-link" href="https://github.com/ai-kunkun/PASA" target="_blank">
               ai-kunkun/<strong>PASA</strong>
             </a>
-            <span class="label">Project</span>
+            <span class="label">Research Code</span>
           </div>
           <div class="description">
             Official implementation of <em>PASA</em>: A principled embedding-space watermarking approach for LLM-generated text under semantic-invariant attacks.
@@ -519,15 +551,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               Fork &nbsp; <span id="fork-pasa">–</span>
             </a>
           </div>
-        </div>
+        </article>
 
         <!-- Niagara -->
-        <div class="github-card">
+        <article class="github-card" role="listitem">
           <div>
             <a class="repo-link" href="https://github.com/xianzuwu/Niagara" target="_blank">
               xianzuwu/<strong>Niagara</strong>
             </a>
-            <span class="label">Project</span>
+            <span class="label">Research Code</span>
           </div>
           <div class="description">
             Official PyTorch implementation of <em>Niagara</em>: Normal-Integrated Geometric Affine Field for Single-View Scene Reconstruction.
@@ -560,15 +592,15 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               Fork &nbsp; <span id="fork-niagara">–</span>
             </a>
           </div>
-        </div>
+        </article>
 
         <!-- LiteSalNet -->
-        <div class="github-card">
+        <article class="github-card" role="listitem">
           <div>
             <a class="repo-link" href="https://github.com/ai-kunkun/LiteSalNet" target="_blank">
               ai-kunkun/<strong>LiteSalNet</strong>
             </a>
-            <span class="label">Project</span>
+            <span class="label">Research Code</span>
           </div>
           <div class="description">
             A PyTorch implementation of LiteSalNet for Remote Sensing Salient Object Detection.
@@ -601,7 +633,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
               Fork &nbsp; <span id="fork-litesal">–</span>
             </a>
           </div>
-        </div>
+        </article>
 
     </div> <!-- /card-container -->
   </div>
@@ -611,6 +643,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <script>
 (function () {
   const repos = [
+    { owner: 'ai-kunkun', name: 'Watermarking-arxiv-daily', starEl: 'star-watermarking', forkEl: 'fork-watermarking' },
     { owner: 'ai-kunkun', name: 'PASA', starEl: 'star-pasa', forkEl: 'fork-pasa' },
     { owner: 'xianzuwu', name: 'Niagara', starEl: 'star-niagara', forkEl: 'fork-niagara' },
     { owner: 'ai-kunkun', name: 'LiteSalNet', starEl: 'star-litesal', forkEl: 'fork-litesal' }

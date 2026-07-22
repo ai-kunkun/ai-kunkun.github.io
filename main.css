@@ -5052,6 +5052,14 @@ body {
     margin-bottom: 42px;
 }
 
+.section-lede {
+    max-width: 680px;
+    margin: -3px 0 18px;
+    color: #6a788b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
 .card-container {
     display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -5064,9 +5072,9 @@ body {
     isolation: isolate;
     display: flex;
     flex-direction: column;
-    min-height: 220px;
+    min-height: 190px;
     margin: 0;
-    padding: 26px 28px 24px 34px !important;
+    padding: 22px 24px 20px 30px !important;
     border: 1px solid rgba(197, 215, 228, 0.96) !important;
     border-radius: 16px;
     background: rgba(255, 255, 255, 0.9) !important;
@@ -5088,6 +5096,16 @@ body {
     background: linear-gradient(180deg, #216984, #238078);
 }
 
+.github-card--featured {
+    border-color: rgba(61, 133, 124, 0.48) !important;
+    background:
+        linear-gradient(145deg, rgba(239, 249, 247, 0.94), rgba(255, 255, 255, 0.94)) !important;
+}
+
+.github-card--featured::before {
+    background: linear-gradient(180deg, #147a72, #46a08c);
+}
+
 .github-card:hover {
     transform: translateY(-5px);
     border-color: rgba(86, 148, 174, 0.58) !important;
@@ -5107,6 +5125,7 @@ body {
     font-size: 20px;
     font-weight: 690;
     line-height: 1.25;
+    overflow-wrap: anywhere;
 }
 
 .github-card .repo-link strong {
@@ -5115,6 +5134,7 @@ body {
 }
 
 .github-card .label {
+    align-self: flex-start;
     padding: 4px 10px;
     border: 1px solid #bad5e2;
     border-radius: 7px;
@@ -5124,11 +5144,17 @@ body {
     font-weight: 800;
 }
 
+.github-card .label--resource {
+    border-color: rgba(34, 128, 112, 0.3);
+    background: #e8f6f2 !important;
+    color: #176b61 !important;
+}
+
 .github-card .description {
-    margin-top: 20px;
+    margin-top: 14px;
     color: #607188;
     font-size: 15px;
-    line-height: 1.65;
+    line-height: 1.55;
 }
 
 .github-card .meta {
@@ -5136,7 +5162,7 @@ body {
     align-items: center;
     gap: 10px 22px;
     margin-top: auto;
-    padding-top: 20px;
+    padding-top: 16px;
     color: #53647a;
     font-size: 14px;
 }
@@ -5165,6 +5191,13 @@ body {
     height: 17px;
 }
 
+.github-card .meta i {
+    width: 17px;
+    color: currentColor;
+    font-size: 15px;
+    text-align: center;
+}
+
 @media screen and (max-width: 800px) {
     .pub,
     .card-container {
@@ -5183,7 +5216,7 @@ body {
     }
 
     .github-card {
-        min-height: 205px;
+        min-height: 180px;
     }
 }
 
