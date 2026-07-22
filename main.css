@@ -5693,3 +5693,133 @@ body {
         width: 17px;
     }
 }
+
+/* ===== Expansive campus hero and compact academic dates ===== */
+.cover {
+    height: 540px;
+    min-height: 0;
+    background-color: #dce8eb;
+}
+
+.shallow-bg,
+.deep-bg {
+    background-image:
+        linear-gradient(180deg, rgba(11, 39, 52, 0.06), rgba(11, 39, 52, 0.14)),
+        url("images/images/background/hkust-gz-campus-panorama.jpg?v=20260722-3");
+    background-position: center 32%;
+    background-size: cover;
+}
+
+#profile-cover::before {
+    background:
+        linear-gradient(90deg, rgba(7, 31, 44, 0.11), transparent 28%, transparent 72%, rgba(7, 31, 44, 0.11)),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.01), rgba(7, 31, 44, 0.10));
+}
+
+#neural-canvas {
+    opacity: 0.22;
+}
+
+.profile-wrapper {
+    top: 112px;
+    grid-template-columns: 176px minmax(0, 1fr);
+    column-gap: 44px;
+    width: min(940px, calc(100% - 80px));
+    padding: 32px 44px;
+    border: 1px solid rgba(255, 255, 255, 0.78);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.86);
+    box-shadow: 0 30px 82px rgba(8, 29, 43, 0.20);
+    backdrop-filter: blur(20px) saturate(1.04);
+}
+
+.circle-img {
+    width: 160px;
+}
+
+#my-name {
+    font-size: 42px;
+}
+
+.news-item {
+    grid-template-columns: 82px 30px minmax(0, 1fr) !important;
+}
+
+.news-item time {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center !important;
+    width: 72px;
+    min-width: 72px;
+    height: 27px !important;
+    padding: 0 8px !important;
+    border: 1px solid rgba(31, 107, 117, 0.22) !important;
+    border-radius: 999px !important;
+    background: rgba(31, 107, 117, 0.085) !important;
+    color: #1f6671 !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    font-size: 12px !important;
+    font-weight: 820 !important;
+    letter-spacing: 0.02em;
+}
+
+@media screen and (max-width: 900px) {
+    .cover {
+        height: 510px;
+    }
+
+    .profile-wrapper {
+        top: 92px;
+        grid-template-columns: 154px minmax(0, 1fr);
+        column-gap: 28px;
+        width: min(820px, calc(100% - 48px));
+        padding: 28px 30px;
+    }
+
+    .circle-img {
+        width: 146px;
+    }
+
+    #my-name {
+        font-size: 36px;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .cover {
+        height: auto;
+        min-height: 560px;
+    }
+
+    .shallow-bg,
+    .deep-bg {
+        background-position: 58% center;
+    }
+
+    .profile-wrapper {
+        top: 36px;
+        grid-template-columns: 1fr;
+        row-gap: 14px;
+        width: calc(100% - 28px);
+        padding: 24px 20px 26px;
+        border-radius: 20px;
+    }
+
+    .circle-img {
+        width: 132px;
+    }
+
+    #my-name {
+        font-size: 32px;
+    }
+
+    .news-item {
+        grid-template-columns: 74px 26px minmax(0, 1fr) !important;
+    }
+
+    .news-item time {
+        width: 68px;
+        min-width: 68px;
+        font-size: 11px !important;
+    }
+}
