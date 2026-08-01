@@ -5884,3 +5884,44 @@ body {
         height: 176px;
     }
 }
+
+
+/* ===== Author contribution markers ===== */
+.author-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 7px 18px;
+    margin: -10px 0 20px;
+    color: #5f6f83;
+    font-size: 13px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+.author-mark {
+    display: inline-block;
+    margin-left: 2px;
+    font-size: 0.72em;
+    font-style: normal;
+    line-height: 1;
+    vertical-align: super;
+}
+
+.author-mark--corresponding {
+    color: #586779;
+}
+
+.author-legend .author-mark {
+    margin: 0 2px 0 0;
+    font-size: 1em;
+    vertical-align: baseline;
+}
+
+@media screen and (max-width: 600px) {
+    .author-legend {
+        justify-content: flex-start;
+        margin-top: -6px;
+        font-size: 12px;
+    }
+}
