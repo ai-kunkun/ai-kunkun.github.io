@@ -70,6 +70,7 @@ header { gap: 1.4em; font-size: .91em; font-weight: 600; }
 }
 #home:hover { text-shadow: 0 0 .65em #7ee3c7bc; }
 nav { gap: .54em; }
+.nav-group { display: flex; gap: inherit; }
 nav button, nav a {
   border: 1px solid #3b5169;
   border-radius: 6px;
@@ -86,8 +87,16 @@ nav button:hover, nav a:hover, nav :focus-visible {
 }
 .controls { margin-left: auto; color: #bdcde1; gap: 1.1em; white-space: nowrap; font-size: .92em; }
 .controls button { line-height: 2; }
-#classic { gap: .4em; text-decoration: none; color: inherit; }
-#classic:hover { color: var(--green); }
+#classic {
+  gap: .5em;
+  padding: .3em .78em;
+  color: var(--green);
+  background: #7ee3c710;
+  border: 1px solid #7ee3c760;
+  border-radius: 6px;
+  text-decoration: none;
+}
+#classic:is(:hover, :focus-visible) { border-color: var(--green); background: #7ee3c721; }
 #classic svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
 #screen {
   position: relative;
@@ -203,6 +212,15 @@ b, strong { font-weight: 750; }
 .green { color: var(--green); }
 .help-row { display: grid; grid-template-columns: 23ch minmax(0,1fr); gap: 1ch; }
 .help-row button { justify-self: start; align-self: start; }
+.news-row {
+  display: grid;
+  grid-template-columns: 7ch 1fr;
+  gap: 2ch;
+  margin-top: .48em;
+  max-width: 96ch;
+}
+.news-row button { color: var(--blue); text-decoration: underline dashed; }
+.news-row button:hover { color: white; text-decoration-style: solid; }
 .paper-title { color: var(--amber); font-weight: 650; text-wrap: pretty; }
 .profile a, .affiliation, .highlight a { white-space: nowrap; }
 .choices { white-space: pre-wrap; }
@@ -222,14 +240,15 @@ b, strong { font-weight: 750; }
   nav button, nav a { padding-inline: .61em; }
   .controls { gap: .78em; }
 }
-@media (min-width: 815px) and (max-width: 945px) {
-  header { font-size: 13.5px; gap: .75em; }
-  nav button, nav a { padding-inline: .58em; }
+@media (min-width: 941px) and (max-width: 1100px) {
+  header { font-size: 13.5px; gap: .9em; }
+  nav button, nav a { padding-inline: .55em; }
 }
-@media (max-width: 814px) {
+@media (max-width: 940px) {
   header { flex-wrap: wrap; row-gap: .65em; }
   nav { order: 2; width: 100%; }
-  nav button, nav a { padding-inline: .85em; }
+  .nav-group { flex: auto; }
+  nav button, nav a { flex: auto; padding-inline: .45em; text-align: center; }
   .controls { font-size: 1em; }
 }
 @media (pointer: coarse), (max-width: 700px) { .run { display: block; } }
@@ -242,21 +261,23 @@ b, strong { font-weight: 750; }
   .portrait { grid-area: 2 / 2; }
   h1 { grid-column: 1 / -1; margin-top: 3px; width: 100%; }
   header { font-size: 14px; }
-  nav { flex-wrap: wrap; gap: .46em; }
-  nav button, nav a { padding: .24em .65em; }
+  nav { gap: .4em; }
+  nav button, nav a { padding: .24em .32em; }
   #social { gap: .45em; }
   .interests { text-wrap: auto; }
   .highlight { margin-left: 0; }
   .files, .actions { column-gap: 1em; }
   .help-row { grid-template-columns: 1fr; gap: 0; margin-bottom: .5em; }
+  .news-row { gap: 1.2ch; }
   .fetch pre { display: none; }
   #line { font-size: 16px; }
   .try button { display: inline; }
 }
+@media (max-width: 619px) {
+  nav { flex-direction: column; }
+  .nav-group { width: 100%; }
+}
 @media (max-width: 559px) {
-  nav { display: grid; grid-template-columns: auto 1fr 1fr auto; }
-  nav button, nav a { text-align: center; }
-
   .controls { gap: 1.1em; }
   #screen { padding-inline: 13px; }
   .profile b { display: block; }
@@ -265,7 +286,7 @@ b, strong { font-weight: 750; }
 }
 @media (max-width: 380px) {
   body, header { font-size: 13px; }
-  nav button, nav a { padding-inline: .38em; }
+  nav button, nav a { padding-inline: .25em; }
   #social { gap: .28em; }
 }
 @media (max-height: 780px) and (min-width: 701px) {
@@ -282,14 +303,15 @@ b, strong { font-weight: 750; }
   body { font-size: 15px; }
 }
 @media (max-height: 735px) and (max-width: 700px) {
-  :root { --gap: 12px; --edge: 9px; }
+  :root { --gap: 10px; --edge: 9px; }
   #screen { padding-block: 12px; }
   h1 { margin: 0; }
   .identity { row-gap: 12px; }
   .workspace { gap: 8px; }
 }
 @media (max-height: 450px) {
-  header nav { display: none; }
+  header { row-gap: .34em; }
+  header nav { font-size: 12px; }
   :root { --edge: 8px; --gap: 14px; }
   .workspace { gap: 7px; }
 }
@@ -321,24 +343,7 @@ html:not(.has-widget) #visitor-count .pageviews {color:inherit}
 #recent-map::backdrop {background:#000a}
 #recent-map form {display:flex;justify-content:space-between}
 #recent-map iframe {display:block;border:0;width:100%;aspect-ratio:600/350;margin:1em 0}
-@media (min-width:815px) and (max-width:1100px) {
-  header {font-size:13px;gap:.7em}
-  nav {gap:.39em}
-  nav button,nav a {padding-inline:.53em}
-}
-@media (max-width:890px) {
-  header {flex-wrap:wrap;row-gap:.55em}
-  nav {order:2;width:100%;justify-content:space-between}
-  nav button,nav a {padding-inline:.6em}
-}
-@media (min-width:560px) and (max-width:650px) {
-  nav {gap:.32em;font-size:13px}
-  nav button,nav a {padding-inline:.35em}
-}
 @media (max-width:559px) {
-  nav {grid-template-columns:auto 1fr 1fr auto}
-  nav button:last-child {grid-column:auto}
-  nav button,nav a {padding-inline:.34em}
   #visitor-count {gap:.25em;padding-inline:.32em}
 }
 @media (max-width:740px) {

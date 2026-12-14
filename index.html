@@ -1,8 +1,9 @@
 <!doctype html>
-<html lang="en" id="profile-cover">
+<html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#070e18">
   <title>Zhenxin Ai · 艾振欣 | HKUST(GZ)</title>
   <meta name="description" content="Zhenxin Ai (艾振欣), incoming Ph.D. student at HKUST(GZ). Research in trustworthy AI, watermarking for multimodal large language models, and computer vision.">
   <link rel="canonical" href="https://ai-kunkun.github.io/">
@@ -12,14 +13,20 @@
   <meta property="og:image" content="https://ai-kunkun.github.io/assets/portrait.webp">
   <meta property="og:url" content="https://ai-kunkun.github.io/">
   <meta name="twitter:card" content="summary">
-  <link rel="icon" href="assets/ai.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="main.css">
   <script>
-    try {
-      if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-    } catch {}
+    // Bookmarks to sections of the original academic homepage still work.
+    function openWebSection() {
+      if (/^#(bio|name|news|publications|pasa|niagara|litesalnet|timeline|codebase|profile-cover|past-news|news-heading|papers-heading|experience-heading|resources-heading)$/.test(location.hash)) {
+        location.replace('web.html' + location.search + location.hash);
+      }
+    }
+    openWebSection();
+    addEventListener('hashchange', openWebSection);
   </script>
-  <script defer src="home.js"></script>
+  <link rel="icon" href="assets/ai.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="shell/terminal.css">
+  <script defer src="shell/data.js"></script>
+  <script defer src="shell/terminal.js"></script>
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -35,314 +42,84 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#bio" data-zh="跳至正文">Skip to content</a>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="mail" viewBox="0 0 24 24"><rect x="2.2" y="4.5" width="19.6" height="15" rx="2.4"/><path d="m3 6 9 7 9-7"/></symbol>
-    <symbol id="scholar" viewBox="0 0 24 24"><path d="M1 9 12 3l11 6-11 6z" fill="currentColor" stroke-width="1"/><path d="M5.2 13.4v4.8q6.8 5.5 13.6 0v-4.8L12 17z" fill="currentColor" stroke="none"/><path d="M22 10v7"/></symbol>
-    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.35 11.35 0 0 0-3.59 22.12c.57.1.78-.24.78-.54v-2.11c-3.17.7-3.84-1.34-3.84-1.34-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.75 1.17 1.75 1.17 1.02 1.75 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.54-.29-5.2-1.27-5.2-5.65 0-1.25.44-2.27 1.17-3.07-.11-.29-.51-1.46.12-3.04 0 0 .96-.31 3.14 1.17a10.88 10.88 0 0 1 5.72 0c2.18-1.48 3.14-1.17 3.14-1.17.63 1.58.23 2.75.12 3.04.73.8 1.17 1.82 1.17 3.07 0 4.39-2.67 5.35-5.21 5.64.41.35.77 1.05.77 2.12v3.12c0 .3.21.65.79.54A11.35 11.35 0 0 0 12 .9Z"/></symbol>
-    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.2" fill="currentColor" stroke="none"/><g stroke="var(--paper)" stroke-width="1.65" stroke-linecap="butt"><path d="M6.7 10v7M10.5 7.2H13a4.9 4.9 0 1 1 0 9.8h-2.5z"/><circle cx="6.7" cy="7" r=".35"/></g></symbol>
-    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8m-8 4h6"/></symbol>
-    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20"/></symbol>
-    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.9 14A9.5 9.5 0 0 1 10 3.1 9.4 9.4 0 1 0 20.9 14Z"/></symbol>
-    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6M18.4 18.4 20 20M4 20l1.6-1.6M18.4 5.6 20 4"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-    <symbol id="quote" viewBox="0 0 24 24"><path d="M8 3Q5 3 5 6v3q0 3-3 3 3 0 3 3v3q0 3 3 3M16 3q3 0 3 3v3q0 3 3 3-3 0-3 3v3q0 3-3 3"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9q0 2 2 2"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
-    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
-  </svg>
-  <header>
-    <div class="wrap masthead">
-      <a class="signature" href="#profile-cover" lang="en">Zhenxin Ai</a>
-      <nav aria-label="Sections" id="nav">
-        <a href="#bio" aria-current="location" data-zh="简介">About</a>
-        <a href="#news" data-zh="动态">News</a>
-        <a href="#publications" data-zh="论文">Publications</a>
-        <a href="#timeline" data-zh="经历">Experience</a>
-        <a href="#codebase" data-zh="资源">Resources</a>
-      </nav>
-      <div class="tools" hidden>
-        <a class="shell-link" href="shell/index.html" title="Terminal · 终端" aria-label="Terminal · 终端">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="3.5" width="21" height="17" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg>
-        </a>
-        <button type="button" id="language"><svg><use href="#globe"/></svg><span class="en" lang="zh-CN">中文</span><span class="zh" lang="en">EN</span></button>
-        <button type="button" id="theme" aria-label="Dark mode" aria-pressed="false">
-          <svg class="light-icon"><use href="#moon"/></svg><svg class="dark-icon"><use href="#sun"/></svg>
-        </button>
-        <button type="button" id="toggle" aria-controls="nav" aria-expanded="false" aria-label="Menu">
-          <svg><use href="#menu"/></svg>
-        </button>
-      </div>
-    </div>
-  </header>
-  <main>
-    <section class="intro" id="bio" aria-labelledby="name">
-      <div class="wrap biography">
-        <div class="identity">
-          <h1 id="name"><span lang="en">Zhenxin Ai</span> <span lang="zh-CN">艾振欣</span></h1>
-          <p class="role"><span data-zh="准博士生">Incoming Ph.D. Student</span> <span class="dot">·</span> <a href="https://hkust-gz.edu.cn/" data-zh="香港科技大学（广州）">HKUST(GZ)</a></p>
+  <div class="workspace">
+    <header>
+      <button id="home" data-cmd="home" title="Home">~zhenxin</button>
+      <nav aria-label="Commands">
+        <div class="nav-group">
+          <button data-cmd="bio">bio</button>
+          <button data-cmd="news">news</button>
+          <button data-cmd="research">research</button>
+          <button data-cmd="papers">papers</button>
+          <button data-cmd="contact">contact</button>
         </div>
-        <div class="portrait-frame"><img class="portrait" src="assets/portrait.webp" alt="Zhenxin Ai" width="680" height="850" fetchpriority="high"></div>
-        <div class="intro-body">
-          <div class="en">
-            <p>I am a research assistant at the <a href="https://hkust-gz.edu.cn/">Hong Kong University of Science and Technology (Guangzhou)</a>, where I will pursue my Ph.D. under the supervision of <a href="https://haiyun-he.github.io/" data-zh="何海韵教授">Prof. Haiyun&nbsp;He</a>.</p>
-            <p>I study <strong>trustworthy AI</strong>, with a focus on <strong>watermarking for multimodal large language models</strong>.</p>
-            <p>I received my B.Eng. in Artificial Intelligence from <a href="https://www.jxust.edu.cn/">Jiangxi University of Science and Technology</a>, where I was advised by <a href="https://ie.jxust.edu.cn/info/1094/8189.htm">Prof. Huilan&nbsp;Luo</a>. During my final year, I was a visiting student in <a href="https://huanwang.tech/">Prof. Huan&nbsp;Wang</a>’s <a href="https://westlake-encode-lab.github.io/">ENCODE Lab</a> at <a href="https://westlake.edu.cn/">Westlake University</a>.</p>
-          </div>
-          <div class="zh">
-            <p>我目前在<a href="https://hkust-gz.edu.cn/">香港科技大学（广州）</a>担任研究助理，即将在<a href="https://haiyun-he.github.io/">何海韵教授</a>的指导下攻读博士学位。</p>
-            <p>我研究<strong>可信人工智能</strong>，主要关注<strong>多模态大语言模型的水印技术</strong>。</p>
-            <p>我本科毕业于<a href="https://www.jxust.edu.cn/">江西理工大学</a>人工智能专业，师从<a href="https://ie.jxust.edu.cn/info/1094/8189.htm">罗会兰教授</a>。大四期间，我在<a href="https://westlake.edu.cn/">西湖大学</a><a href="https://huanwang.tech/">王欢教授</a>的 <a href="https://westlake-encode-lab.github.io/">ENCODE Lab</a> 访学。</p>
-          </div>
-        </div>
-        <div class="profiles">
-          <a href="mailto:zhenxinai@hkust-gz.edu.cn" title="zhenxinai@hkust-gz.edu.cn"><svg><use href="#mail"/></svg><span data-zh="邮箱">Email</span></a>
-          <a href="https://scholar.google.com/citations?hl=en&amp;user=NOuBBWcAAAAJ"><svg><use href="#scholar"/></svg><span data-zh="谷歌学术">Google Scholar</span></a>
-          <a href="https://github.com/ai-kunkun"><svg><use href="#github"/></svg>GitHub</a>
-          <a href="https://orcid.org/0009-0007-4720-2442"><svg><use href="#orcid"/></svg>ORCID</a>
-          <a href="work/zhenxin_ai_cv.pdf" type="application/pdf" title="Curriculum Vitae (PDF)"><svg><use href="#file"/></svg><span data-zh="简历">CV</span></a>
-        </div>
-      </div>
-    </section>
-
-    <div class="wrap content">
-      <section id="news" aria-labelledby="news-heading">
-        <div class="heading">
-          <h2 id="news-heading" data-zh="近期动态">News</h2>
-          <button hidden type="button" id="show-news" aria-expanded="false" aria-controls="past-news">
-            <span class="more" data-zh="全部动态">View all news</span><span class="less" data-zh="收起">Show less</span><svg><use href="#expand"/></svg>
+        <div class="nav-group">
+          <a href="work/zhenxin_ai_cv.pdf" target="_blank" rel="noopener">cv</a>
+          <button data-cmd="neofetch">neofetch</button>
+          <button data-cmd="help">help</button>
+          <button id="visitor-count" data-cmd="visitors" aria-label="Visitor map" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>
+            <span class="pageviews"></span>
           </button>
         </div>
-        <ul class="updates">
-          <li><time datetime="2026-07" data-zh="2026 年 7 月">Jul 2026</time>
-            <span class="en">I launched <a href="https://github.com/ai-kunkun/Watermarking-arxiv-daily">Watermarking arXiv Daily</a>, an automated index of new watermarking papers.</span>
-            <span class="zh">发布了 <a href="https://github.com/ai-kunkun/Watermarking-arxiv-daily">Watermarking arXiv Daily</a>，每天自动整理 arXiv 上新增的水印研究论文。</span></li>
-          <li><time datetime="2026-05" data-zh="2026 年 5 月">May 2026</time>
-            <span class="en">Our paper <a href="#pasa">PASA</a> was accepted at <strong>ICML 2026</strong>.</span>
-            <span class="zh">论文 <a href="#pasa">PASA</a> 被 <strong>ICML 2026</strong> 录用。</span></li>
-          <li><time datetime="2025-12" data-zh="2025 年 12 月">Dec 2025</time>
-            <span class="en">Our paper <a href="#niagara">Niagara</a> was accepted by <strong>IEEE TCSVT</strong>.</span>
-            <span class="zh">论文 <a href="#niagara">Niagara</a> 被 <strong>IEEE TCSVT</strong> 录用。</span></li>
-        </ul>
-        <ul class="updates" id="past-news">
-          <li><time datetime="2025-08" data-zh="2025 年 8 月">Aug 2025</time>
-            <span class="en">I joined <a href="https://hkust-gz.edu.cn/">HKUST(GZ)</a> as a research assistant.</span>
-            <span class="zh">加入<a href="https://hkust-gz.edu.cn/">香港科技大学（广州）</a>，担任研究助理。</span></li>
-          <li><time datetime="2025-06" data-zh="2025 年 6 月">Jun 2025</time>
-            <span class="en">I received my B.Eng. in Artificial Intelligence from <a href="https://www.jxust.edu.cn/">Jiangxi University of Science and Technology</a>.</span>
-            <span class="zh">毕业于<a href="https://www.jxust.edu.cn/">江西理工大学</a>人工智能专业，获工学学士学位。</span></li>
-          <li><time datetime="2025-03" data-zh="2025 年 3 月">Mar 2025</time>
-            <span class="en">Our paper on <a href="#litesalnet">LiteSalNet</a> was accepted by <strong>IEEE TGRS</strong>.</span>
-            <span class="zh">论文 <a href="#litesalnet">LiteSalNet</a> 被 <strong>IEEE TGRS</strong> 录用。</span></li>
-        </ul>
-      </section>
-
-      <section id="publications" aria-labelledby="papers-heading">
-        <div class="heading">
-          <h2 id="papers-heading" data-zh="代表论文">Selected Publications</h2>
-          <p class="legend"><span data-zh="* 共同第一作者">* Equal contribution</span><span data-zh="† 通讯作者">† Corresponding author</span></p>
-        </div>
-
-        <article id="pasa" class="paper" lang="en">
-          <a class="figure" href="assets/pasa.webp" aria-label="Enlarge PASA figure">
-            <img src="assets/pasa.webp" alt="PASA semantic clustering, watermark generation and detection" loading="lazy">
-            <span>ICML 2026</span>
-          </a>
-          <div class="citation">
-            <h3><a href="https://proceedings.mlr.press/v306/ai26b.html">PASA: A Principled Embedding-Space Watermarking Approach for LLM-Generated Text under Semantic-Invariant Attacks</a></h3>
-            <p class="authors"><strong>Zhenxin Ai</strong>, Haiyun&nbsp;He<sup>†</sup></p>
-            <p class="venue">International Conference on Machine Learning, 2026</p>
-            <div class="links">
-              <a href="https://proceedings.mlr.press/v306/ai26b.html"><svg><use href="#file"/></svg><span data-zh="论文">Paper</span></a>
-              <a href="https://ai-kunkun.github.io/PASA_page/"><svg><use href="#globe"/></svg><span data-zh="项目">Project</span></a>
-              <a href="https://github.com/ai-kunkun/PASA"><svg><use href="#github"/></svg><span data-zh="代码">Code</span></a>
-              <details>
-                <summary><svg><use href="#quote"/></svg>BibTeX</summary>
-                <div class="bib">
-                  <button hidden type="button" class="copy"><svg><use href="#copy"/></svg><span aria-live="polite" data-zh="复制">Copy</span></button>
-                  <pre tabindex="0">@inproceedings{pmlr-v306-ai26b,
-  title     = {{PASA}: A Principled Embedding-Space Watermarking Approach for {LLM}-Generated Text under Semantic-Invariant Attacks},
-  author    = {Ai, Zhenxin and He, Haiyun},
-  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},
-  series    = {Proceedings of Machine Learning Research},
-  volume    = {306},
-  pages     = {1271--1290},
-  year      = {2026},
-  publisher = {PMLR},
-  url       = {https://proceedings.mlr.press/v306/ai26b.html}
-}</pre>
-                </div>
-              </details>
-              <a href="https://arxiv.org/abs/2605.10977">arXiv<svg class="external"><use href="#arrow"/></svg></a>
-            </div>
-            <p class="caption" hidden data-zh="PASA 把语义相近的词元聚成一组，使文本经过改写后仍能检测到水印。">PASA groups tokens with similar meanings so that a watermark can remain detectable after paraphrasing.</p>
-          </div>
-        </article>
-
-        <article id="niagara" class="paper" lang="en">
-          <a class="figure" href="assets/niagara.webp" aria-label="Enlarge Niagara figure">
-            <img src="assets/niagara.webp" alt="A surface normal map for a bedroom scene" loading="lazy">
-            <span>TCSVT 2026</span>
-          </a>
-          <div class="citation">
-            <h3><a href="https://ieeexplore.ieee.org/document/11299106">Niagara: Normal-Integrated Geometric Affine Field for Scene Reconstruction From a Single View</a></h3>
-            <p class="authors">Xianzu&nbsp;Wu<sup>*</sup>, <strong>Zhenxin Ai</strong><sup>*</sup>, Harry&nbsp;Yang, Ser-Nam&nbsp;Lim, Jun&nbsp;Liu, Huan&nbsp;Wang<sup>†</sup></p>
-            <p class="venue">IEEE Transactions on Circuits and Systems for Video Technology, 2026</p>
-            <div class="links">
-              <a href="https://ieeexplore.ieee.org/document/11299106"><svg><use href="#file"/></svg><span data-zh="论文">Paper</span></a>
-              <a href="https://ai-kunkun.github.io/Niagara_page/"><svg><use href="#globe"/></svg><span data-zh="项目">Project</span></a>
-              <a href="https://github.com/xianzuwu/Niagara"><svg><use href="#github"/></svg><span data-zh="代码">Code</span></a>
-              <details>
-                <summary><svg><use href="#quote"/></svg>BibTeX</summary>
-                <div class="bib">
-                  <button hidden type="button" class="copy"><svg><use href="#copy"/></svg><span aria-live="polite" data-zh="复制">Copy</span></button>
-                  <pre tabindex="0">@article{wu2026niagara,
-  title   = {{Niagara}: Normal-Integrated Geometric Affine Field for Scene Reconstruction From a Single View},
-  author  = {Wu, Xianzu and Ai, Zhenxin and Yang, Harry and Lim, Sernam and Liu, Jun and Wang, Huan},
-  journal = {IEEE Transactions on Circuits and Systems for Video Technology},
-  year    = {2026},
-  volume  = {36},
-  number  = {5},
-  pages   = {6866--6876},
-  doi     = {10.1109/TCSVT.2025.3643728}
-}</pre>
-                </div>
-              </details>
-              <a href="https://arxiv.org/abs/2503.12553">arXiv<svg class="external"><use href="#arrow"/></svg></a>
-              <a href="https://mp.weixin.qq.com/s/W9nvpQwYrLRO_NipOMNdcA" lang="zh-CN">量子位<svg class="external"><use href="#arrow"/></svg></a>
-            </div>
-            <p class="caption" hidden data-zh="Niagara 结合深度与表面法线信息，从一张照片重建三维场景，并合成新视角的图像。">Niagara combines depth and surface normals to reconstruct 3D scenes from a single photograph and render new viewpoints.</p>
-          </div>
-        </article>
-
-        <article id="litesalnet" class="paper" lang="en">
-          <a class="figure" href="assets/litesalnet.webp" aria-label="Enlarge LiteSalNet figure">
-            <img src="assets/litesalnet.webp" alt="LiteSalNet network architecture with three decoding streams" loading="lazy">
-            <span>TGRS 2025</span>
-          </a>
-          <div class="citation">
-            <h3><a href="https://ieeexplore.ieee.org/document/10945380">A Lightweight Multistream Framework for Salient Object Detection in Optical Remote Sensing</a></h3>
-            <p class="authors"><strong>Zhenxin Ai</strong>, Huilan&nbsp;Luo<sup>†</sup>, Jianqin&nbsp;Wang</p>
-            <p class="venue">IEEE Transactions on Geoscience and Remote Sensing, 2025</p>
-            <div class="links">
-              <a href="https://ieeexplore.ieee.org/document/10945380"><svg><use href="#file"/></svg><span data-zh="论文">Paper</span></a>
-              <a href="https://ai-kunkun.github.io/LiteSalNet_page/"><svg><use href="#globe"/></svg><span data-zh="项目">Project</span></a>
-              <a href="https://github.com/ai-kunkun/LiteSalNet"><svg><use href="#github"/></svg><span data-zh="代码">Code</span></a>
-              <details>
-                <summary><svg><use href="#quote"/></svg>BibTeX</summary>
-                <div class="bib">
-                  <button hidden type="button" class="copy"><svg><use href="#copy"/></svg><span aria-live="polite" data-zh="复制">Copy</span></button>
-                  <pre tabindex="0">@article{ai2025lightweight,
-  title   = {A Lightweight Multistream Framework for Salient Object Detection in Optical Remote Sensing},
-  author  = {Ai, Zhenxin and Luo, Huilan and Wang, Jianqin},
-  journal = {IEEE Transactions on Geoscience and Remote Sensing},
-  year    = {2025},
-  volume  = {63},
-  pages   = {1--15},
-  doi     = {10.1109/TGRS.2025.3555647}
-}</pre>
-                </div>
-              </details>
-            </div>
-            <p class="caption" hidden data-zh="LiteSalNet 并行预测目标区域、边缘和骨架，从遥感图像中识别显著目标。">LiteSalNet detects salient objects in remote sensing imagery by predicting their regions, edges and skeletons in parallel.</p>
-          </div>
-        </article>
-      </section>
-
-      <section id="timeline" aria-labelledby="experience-heading">
-        <div class="heading">
-          <h2 id="experience-heading" data-zh="研究与教育经历">Experience &amp; Education</h2>
-          <a class="action" href="work/zhenxin_ai_cv.pdf"><span data-zh="查看简历">Full CV</span><svg><use href="#arrow"/></svg></a>
-        </div>
-        <ul class="positions">
-          <li>
-            <img src="images/images/hkust-gz.png" width="52" height="52" alt="" loading="lazy">
-            <div>
-              <h3><a href="https://hkust-gz.edu.cn/" data-zh="香港科技大学（广州）">Hong Kong University of Science and Technology (Guangzhou)</a></h3>
-              <p><span data-zh="研究助理">Research Assistant</span> · <span data-zh="导师">Advisor</span> <a href="https://haiyun-he.github.io/" data-zh="何海韵教授">Prof. Haiyun&nbsp;He</a></p>
-            </div>
-            <span class="date" data-zh="2025 年 8 月至今">Aug 2025 – Present</span>
-          </li>
-          <li>
-            <img src="images/images/z-ai-official.svg" width="52" height="52" alt="" loading="lazy">
-            <div>
-              <h3><a href="https://www.zhipuai.cn/zh/about" data-zh="智谱 AI">Z.ai</a></h3>
-              <p data-zh="算法实习生 · 大语言模型后训练与微调">Algorithm Intern · LLM post-training and fine-tuning</p>
-            </div>
-            <span class="date" data-zh="2025 年 2 月至 7 月">Feb 2025 – Jul 2025</span>
-          </li>
-          <li>
-            <img src="images/images/WU.png" width="52" height="52" alt="" loading="lazy">
-            <div>
-              <h3><a href="https://westlake.edu.cn/" data-zh="西湖大学">Westlake University</a></h3>
-              <p><span data-zh="访问学生">Visiting Student</span> · <a href="https://westlake-encode-lab.github.io/">ENCODE Lab</a> · <span data-zh="导师">Advisor</span> <a href="https://huanwang.tech/" data-zh="王欢教授">Prof. Huan&nbsp;Wang</a></p>
-            </div>
-            <span class="date" data-zh="2024 年 7 月至 2025 年 1 月">Jul 2024 – Jan 2025</span>
-          </li>
-          <li>
-            <img src="images/images/jxust-official.svg" width="52" height="52" alt="" loading="lazy">
-            <div>
-              <h3><a href="https://www.jxust.edu.cn/" data-zh="江西理工大学">Jiangxi University of Science and Technology</a></h3>
-              <p><span data-zh="人工智能专业工学学士">B.Eng. in Artificial Intelligence</span> · <span data-zh="导师">Advisor</span> <a href="https://ie.jxust.edu.cn/info/1094/8189.htm" data-zh="罗会兰教授">Prof. Huilan&nbsp;Luo</a></p>
-            </div>
-            <span class="date" data-zh="2021 年 9 月至 2025 年 6 月">Sep 2021 – Jun 2025</span>
-          </li>
-        </ul>
-      </section>
-      <section id="codebase" aria-labelledby="resources-heading">
-        <div class="heading">
-          <h2 id="resources-heading" data-zh="开源资源">Open Resources</h2>
-        </div>
-        <ul class="resources">
-          <li>
-            <a href="https://github.com/ai-kunkun/Watermarking-arxiv-daily"><svg><use href="#github"/></svg>Watermarking arXiv Daily</a>
-            <a class="stars" href="https://github.com/ai-kunkun/Watermarking-arxiv-daily/stargazers" aria-label="Watermarking arXiv Daily · 23 GitHub stars"><span aria-hidden="true">★</span><span>23</span></a>
-          </li>
-          <li>
-            <a href="https://github.com/guillaumemeyer/watermarks-remover"><svg><use href="#github"/></svg>watermarks-remover</a>
-            <a class="stars" href="https://github.com/guillaumemeyer/watermarks-remover/stargazers" aria-label="watermarks-remover · 30,289 GitHub stars"><span aria-hidden="true">★</span><span>30,289</span></a>
-          </li>
-        </ul>
-      </section>
-    </div>
-  </main>
-  <footer>
-    <div class="wrap footer-grid">
-      <div>
-        <div class="contact">
-          <p><span data-zh="欢迎交流与合作">For research inquiries and collaborations</span>
-            <a href="mailto:zhenxinai@hkust-gz.edu.cn"><svg><use href="#mail"/></svg>zhenxinai@hkust-gz.edu.cn</a>
-          </p>
-        </div>
-        <div class="colophon">
-          <span>© 2026 Zhenxin Ai</span>
-          <a href="https://www.hkust-gz.edu.cn/2024/05/10/campus-scenery/" data-zh="插画参考自港科广校园照片">Campus illustration based on HKUST(GZ) photography</a>
-        </div>
-      </div>
-      <div class="visitors">
-        <div class="map-widget">
-          <script async id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=pzNRoLGEsQkXWlrzGqQZB86PdFJId9nEEFj6rRmHh2g&amp;cl=ffffff&amp;w=a&amp;t=tt"></script>
-        </div>
-        <a href="https://mapmyvisitors.com/web/1c2cj" class="map-link" target="_blank" rel="noopener noreferrer">
-          <img class="map-fallback" src="assets/world.svg" alt="" width="362" height="148">
-          <span data-zh="查看访客地图">Visitor map</span><svg><use href="#arrow"/></svg>
-          <span class="visit-total"><span data-zh="累计访问次数">Total visits</span> <strong>1,907</strong>
-            <time datetime="2026-12-07" data-zh="截至 2026 年 12 月 7 日">as of Dec 7, 2026</time>
-          </span>
+      </nav>
+      <div class="controls">
+        <button id="language" lang="zh-CN">中文</button>
+        <a href="web.html" id="classic">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3.5" width="20" height="17" rx="2.5"/><path d="M2 9h20M5.5 6.3h.1m2.9 0h.1"/></svg>
+          <span class="en">Web view</span><span class="zh">Web 版</span>
         </a>
       </div>
-      <a href="#profile-cover" class="action"><span data-zh="返回顶部">Back to top</span><svg><use href="#up"/></svg></a>
-    </div>
-  </footer>
-  <dialog aria-labelledby="figure-title" aria-describedby="figure-caption">
-    <div class="dialog-bar">
-      <h2 id="figure-title"></h2>
-      <button type="button" aria-label="Close" autofocus><svg><use href="#close"/></svg></button>
-    </div>
-    <img alt="">
-    <p id="figure-caption"></p>
+    </header>
+    <main aria-label="Zhenxin Ai terminal" tabindex="0" id="screen">
+      <section id="welcome">
+        <div class="identity">
+          <h1><img src="shell/wordmark.svg" width="720" height="140" alt="Zhenxin Ai"></h1>
+          <a class="portrait" href="assets/portrait.webp" target="_blank" rel="noopener">
+            <img src="assets/portrait.webp" width="680" height="850" alt="Zhenxin Ai · 艾振欣" fetchpriority="high">
+          </a>
+          <div class="profile en">
+            <p><b>Zhenxin Ai (艾振欣)</b><span class="wide"> · </span>Incoming Ph.D. student <span class="affiliation">@ <a href="https://hkust-gz.edu.cn/" target="_blank" rel="noopener">HKUST(GZ)</a></span></p>
+            <p>Research assistant <span class="wide">working </span>with <a href="https://haiyun-he.github.io/" target="_blank" rel="noopener">Prof. Haiyun He</a></p>
+          </div>
+          <div class="profile zh">
+            <p><b>艾振欣 (Zhenxin Ai)</b><span class="wide"> · </span><a href="https://hkust-gz.edu.cn/" target="_blank" rel="noopener">香港科技大学（广州）</a>准博士生</p>
+            <p>目前担任研究助理，导师为<a href="https://haiyun-he.github.io/" target="_blank" rel="noopener">何海韵教授</a>。</p>
+          </div>
+        </div>
+        <p class="interests en"><em>I study trustworthy AI, with a focus on watermarking for multimodal large language models.</em></p>
+        <p class="interests zh">我研究可信人工智能，主要关注多模态大语言模型的水印技术。</p>
+        <p class="highlight en">Our paper <button data-cmd="papers pasa">PASA</button> was accepted at <a href="https://proceedings.mlr.press/v306/ai26b.html" target="_blank" rel="noopener">ICML 2026</a>.</p>
+        <p class="highlight zh">我们的论文 <button data-cmd="papers pasa">PASA</button> 被 <a href="https://proceedings.mlr.press/v306/ai26b.html" target="_blank" rel="noopener">ICML 2026</a> 录用。</p>
+        <div id="social">
+          <a href="mailto:zhenxinai@hkust-gz.edu.cn">email</a><span>·</span>
+          <a href="https://scholar.google.com/citations?hl=en&amp;user=NOuBBWcAAAAJ" target="_blank" rel="noopener">scholar</a><span>·</span>
+          <a href="https://github.com/ai-kunkun" target="_blank" rel="noopener">github</a><span>·</span>
+          <a href="https://orcid.org/0009-0007-4720-2442" target="_blank" rel="noopener">orcid</a><span>·</span>
+          <a href="work/zhenxin_ai_cv.pdf" target="_blank" rel="noopener">cv</a>
+        </div>
+        <p class="try"><span class="en">Try </span><span class="zh">试试 </span><button data-cmd="help">help</button>, <button data-cmd="ls">ls</button>, <button data-cmd="tree">tree</button> <span class="en">or</span><span class="zh">或</span> <button data-cmd="cat about.md | grep HKUST">cat about.md | grep HKUST</button></p>
+        <p class="updated"><span class="en">Last updated</span><span class="zh">最近更新</span> <time datetime="2026-12-15">2026-12-15</time></p>
+      </section>
+      <noscript>JavaScript is required for commands. <a href="web.html">Open the academic homepage</a>.</noscript>
+      <div id="log" role="log" aria-live="polite" aria-label="Terminal output"></div>
+      <form id="prompt" autocomplete="off" hidden>
+        <label for="line" class="prompt"><strong>zhenxin@hkust-gz</strong>:<span id="cwd">~</span>$</label>
+        <span class="editor">
+          <input id="line" name="command" aria-label="Command" type="text" placeholder=" " enterkeyhint="go" autocapitalize="none" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="1024">
+          <i aria-hidden="true"></i>
+        </span>
+        <button class="run" aria-label="Run command" type="submit">↵</button>
+      </form>
+    </main>
+  </div>
+  <dialog id="recent-map" aria-labelledby="map-title">
+    <form method="dialog">
+      <b id="map-title"><span class="en">Recent visits</span><span class="zh">近期访问</span></b>
+      <button autofocus><span class="en">Close</span><span class="zh">关闭</span> ×</button>
+    </form>
+    <iframe title="MapMyVisitors" sandbox="allow-scripts" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <a href="https://mapmyvisitors.com/web/1c2cj" target="_blank" rel="noopener noreferrer">MapMyVisitors ↗</a>
   </dialog>
 </body>
 </html>

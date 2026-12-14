@@ -2,89 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-  <meta name="theme-color" content="#070e18">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Zhenxin Ai · 艾振欣 — Terminal</title>
-  <meta name="description" content="An interactive terminal for Zhenxin Ai’s research, publications, CV, and contact information.">
-  <link rel="icon" href="../assets/ai.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="terminal.css">
-  <script defer src="data.js"></script>
-  <script defer src="terminal.js"></script>
+  <link rel="canonical" href="https://ai-kunkun.github.io/">
+  <meta name="theme-color" content="#070e18">
+  <style>body { background: #070e18; font: 1rem monospace; } a { color: #93bfff; }</style>
+  <script>
+    const home = location.protocol === 'file:' ? '../index.html' : '../';
+    location.replace(home + location.search + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content="0;url=../index.html"></noscript>
 </head>
-<body>
-  <div class="workspace">
-    <header>
-      <button id="home" data-cmd="home" title="Home">~zhenxin</button>
-      <nav aria-label="Commands">
-        <button data-cmd="bio">bio</button>
-        <button data-cmd="research">research</button>
-        <button data-cmd="papers">papers</button>
-        <button data-cmd="contact">contact</button>
-        <a href="../work/zhenxin_ai_cv.pdf" target="_blank" rel="noopener">cv</a>
-        <button data-cmd="neofetch">neofetch</button>
-        <button data-cmd="help">help</button>
-        <button id="visitor-count" data-cmd="visitors" aria-label="Visitor map" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></svg>
-          <span class="pageviews"></span>
-        </button>
-      </nav>
-      <div class="controls">
-        <button id="language" lang="zh-CN">中文</button>
-        <a href="../index.html" id="classic">
-          <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
-          <span class="en">Academic view</span><span class="zh">学术主页</span>
-        </a>
-      </div>
-    </header>
-    <main aria-label="Zhenxin Ai terminal" tabindex="0" id="screen">
-      <section id="welcome">
-        <div class="identity">
-          <h1><img src="wordmark.svg" width="720" height="140" alt="Zhenxin Ai"></h1>
-          <a class="portrait" href="../assets/portrait.webp" target="_blank" rel="noopener">
-            <img src="../assets/portrait.webp" width="680" height="850" alt="Zhenxin Ai · 艾振欣" fetchpriority="high">
-          </a>
-          <div class="profile en">
-            <p><b>Zhenxin Ai (艾振欣)</b><span class="wide"> · </span>Incoming Ph.D. student <span class="affiliation">@ <a href="https://hkust-gz.edu.cn/" target="_blank" rel="noopener">HKUST(GZ)</a></span></p>
-            <p>Research assistant <span class="wide">working </span>with <a href="https://haiyun-he.github.io/" target="_blank" rel="noopener">Prof. Haiyun He</a></p>
-          </div>
-          <div class="profile zh">
-            <p><b>艾振欣 (Zhenxin Ai)</b><span class="wide"> · </span><a href="https://hkust-gz.edu.cn/" target="_blank" rel="noopener">香港科技大学（广州）</a>准博士生</p>
-            <p>目前担任研究助理，导师为<a href="https://haiyun-he.github.io/" target="_blank" rel="noopener">何海韵教授</a>。</p>
-          </div>
-        </div>
-        <p class="interests en"><em>I study trustworthy AI, with a focus on watermarking for multimodal large language models.</em></p>
-        <p class="interests zh">我研究可信人工智能，主要关注多模态大语言模型的水印技术。</p>
-        <p class="highlight en">Our paper <button data-cmd="papers pasa">PASA</button> was accepted at <a href="https://proceedings.mlr.press/v306/ai26b.html" target="_blank" rel="noopener">ICML 2026</a>.</p>
-        <p class="highlight zh">我们的论文 <button data-cmd="papers pasa">PASA</button> 被 <a href="https://proceedings.mlr.press/v306/ai26b.html" target="_blank" rel="noopener">ICML 2026</a> 录用。</p>
-        <div id="social">
-          <a href="mailto:zhenxinai@hkust-gz.edu.cn">email</a><span>·</span>
-          <a href="https://scholar.google.com/citations?hl=en&amp;user=NOuBBWcAAAAJ" target="_blank" rel="noopener">scholar</a><span>·</span>
-          <a href="https://github.com/ai-kunkun" target="_blank" rel="noopener">github</a><span>·</span>
-          <a href="https://orcid.org/0009-0007-4720-2442" target="_blank" rel="noopener">orcid</a><span>·</span>
-          <a href="../work/zhenxin_ai_cv.pdf" target="_blank" rel="noopener">cv</a>
-        </div>
-        <p class="try"><span class="en">Try </span><span class="zh">试试 </span><button data-cmd="help">help</button>, <button data-cmd="ls">ls</button>, <button data-cmd="tree">tree</button> <span class="en">or</span><span class="zh">或</span> <button data-cmd="cat about.md | grep HKUST">cat about.md | grep HKUST</button></p>
-        <p class="updated"><span class="en">Last updated</span><span class="zh">最近更新</span> <time datetime="2026-12-15">2026-12-15</time></p>
-      </section>
-      <noscript>JavaScript is required for commands. <a href="../index.html">Open the academic homepage</a>.</noscript>
-      <div id="log" role="log" aria-live="polite" aria-label="Terminal output"></div>
-      <form id="prompt" autocomplete="off" hidden>
-        <label for="line" class="prompt"><strong>zhenxin@hkust-gz</strong>:<span id="cwd">~</span>$</label>
-        <span class="editor">
-          <input id="line" name="command" aria-label="Command" type="text" placeholder=" " enterkeyhint="go" autocapitalize="none" autocomplete="off" spellcheck="false" autocorrect="off" maxlength="1024">
-          <i aria-hidden="true"></i>
-        </span>
-        <button class="run" aria-label="Run command" type="submit">↵</button>
-      </form>
-    </main>
-  </div>
-  <dialog id="recent-map" aria-labelledby="map-title">
-    <form method="dialog">
-      <b id="map-title"><span class="en">Recent visits</span><span class="zh">近期访问</span></b>
-      <button autofocus><span class="en">Close</span><span class="zh">关闭</span> ×</button>
-    </form>
-    <iframe title="MapMyVisitors" sandbox="allow-scripts" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <a href="https://mapmyvisitors.com/web/1c2cj" target="_blank" rel="noopener noreferrer">MapMyVisitors ↗</a>
-  </dialog>
-</body>
+<body><a href="../index.html">Zhenxin Ai · Terminal</a></body>
 </html>

@@ -8,13 +8,12 @@
   const prompt = $('#prompt');
   const profile = window.profileData;
   const root = '/home/zhenxin';
-  const home = '../index.html';
-  const pdf = '../work/zhenxin_ai_cv.pdf';
-  const photo = '../assets/portrait.webp';
+  const pdf = 'work/zhenxin_ai_cv.pdf';
+  const photo = 'assets/portrait.webp';
   const commands = [
     'help', 'bio', 'research', 'papers', 'cite', 'contact', 'cv', 'news', 'experience',
     'links', 'neofetch', 'visitors', 'ls', 'cd', 'pwd', 'tree', 'cat', 'grep', 'open', 'whoami',
-    'history', 'echo', 'clear', 'home', 'lang', 'exit'
+    'history', 'echo', 'clear', 'home', 'lang', 'web', 'exit'
   ];
   const history = ['ls'];
   let cursor = history.length;
@@ -57,6 +56,7 @@
     $('#language').lang = t('zh-CN', 'en');
     $('nav').setAttribute('aria-label', t('Commands', '快捷命令'));
     $('#home').title = t('Return to the welcome screen', '返回欢迎页');
+    $('#classic').title = t('Switch to the academic homepage', '切换到学术主页');
     line.setAttribute('aria-label', t('Command', '输入命令'));
     $('.run').setAttribute('aria-label', t('Run command', '执行命令'));
     log.setAttribute('aria-label', t('Terminal output', '终端输出'));
@@ -193,6 +193,26 @@
       link('Google Scholar',l.scholar),link('GitHub',l.github),link('ORCID',l.orcid)));
   }
 
+  function news() {
+    const list = output(el('b', 'green', t('News', '近期动态')));
+    for (const entry of profile.news[locale]) {
+      const [date, message] = entry.split('  ');
+      const when = el('time', 'cyan', date);
+      when.dateTime = date;
+      const detail = span(message);
+      const topic = message.match(/Watermarking arXiv Daily|PASA|Niagara|LiteSalNet/);
+      if (topic) {
+        const [before, after] = message.split(topic[0]);
+        const target = topic[0] === 'Watermarking arXiv Daily'
+          ? link(topic[0], profile.links.daily)
+          : action(topic[0], 'papers ' + topic[0].toLowerCase());
+        detail.replaceChildren(before, target, after);
+      }
+      list.append(el('div', 'news-row', when, detail));
+    }
+    return list;
+  }
+
   const stats = profile.visitors;
   const counter = $('#visitor-count');
   const recentMap = $('#recent-map');
@@ -248,7 +268,7 @@
       span(t('as of ', '截至 ') + stats.date,'snapshot muted'));
     const map = el('div','visit-map');
     const land = el('img','');
-    land.src = '../assets/world.svg';
+    land.src = 'assets/world.svg';
     land.alt = '';
     land.width = 362;
     land.height = 148;
@@ -333,7 +353,7 @@
       ['grep <text> [file]', 'cat ~/about.md | grep HKUST', 'Filter lines. Supports -i, -n and pipes.', '筛选文本行，支持 -i、-n 和管道'],
       ['history · clear', 'history', 'Show past commands or clear the screen', '查看命令历史或清屏'],
       ['lang zh · lang en', t('lang zh','lang en'), 'Switch language', '切换语言'],
-      ['home · exit', 'home', 'Restore the welcome screen or return to the academic site', '恢复欢迎页或返回学术主页']
+      ['home · web · exit', 'home', 'Restore the welcome screen or switch to the web view', '恢复欢迎页或切换到 Web 版']
     ];
     const node = output(el('div','gold',t('Commands', '可用命令')));
     for (const [label, example, en, zh] of rows) {
@@ -415,13 +435,14 @@
     const cmd = args.shift().toLowerCase();
     const [arg] = args;
     const text = s => [output(s)];
-    if (piped && ['cd','clear','exit','home','lang'].includes(cmd)) fail(t('That command has no text output.', '该命令没有文本输出。'));
+    if (piped && ['cd','clear','web','exit','home','lang'].includes(cmd)) fail(t('That command has no text output.', '该命令没有文本输出。'));
     switch (cmd) {
       case 'help': return [help()];
       case 'whoami': return text('Zhenxin Ai (艾振欣) · HKUST(GZ)');
       case 'bio': case 'about': return text(profile.bio[locale]);
       case 'research': return text(profile.research[locale]);
-      case 'news': case 'experience': return text(profile[cmd][locale].join('\n'));
+      case 'news': return piped ? text(profile.news[locale].join('\n')) : [news()];
+      case 'experience': return text(profile.experience[locale].join('\n'));
       case 'contact': return [read(files.get('contact.md'),piped)];
       case 'links': case 'resources':
         return [output(link('Watermarking arXiv Daily',profile.links.daily),'\n',link('watermarks-remover',profile.links.remover))];
@@ -460,7 +481,7 @@
       case 'lang': changeLanguage(arg); return text(t('Language set to English.', '已切换到中文。'));
       case 'clear': log.replaceChildren(); $('#welcome').hidden = true; return [];
       case 'home': reset(); return [];
-      case 'exit': location.assign(home); return [];
+      case 'web': case 'exit': location.assign($('#classic').href); return [];
       default: fail(cmd + t(' — command not found. Try help.', ' — 未找到命令，请输入 help。'));
     }
   }
@@ -613,7 +634,7 @@
   setLanguage(locale);
   // Use a real HTTP(S) document for the widget's protocol-relative URLs.
   // Local file previews keep the dated report without logging test visits.
-  if (location.protocol === 'https:' || location.protocol === 'http:') mapFrame.src = 'map.html';
+  if (location.protocol === 'https:' || location.protocol === 'http:') mapFrame.src = 'shell/map.html';
   prompt.hidden = false;
   reset();
   if (matchMedia('(pointer:fine)').matches) focusLine(false);
