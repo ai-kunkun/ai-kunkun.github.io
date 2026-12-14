@@ -611,7 +611,9 @@
 
   try { locale = localStorage.getItem('language') === 'zh-CN' ? 'zh' : 'en'; } catch {}
   setLanguage(locale);
-  mapFrame.srcdoc = '<!doctype html><body>' + $('#map-embed').innerHTML;
+  // Use a real HTTP(S) document for the widget's protocol-relative URLs.
+  // Local file previews keep the dated report without logging test visits.
+  if (location.protocol === 'https:' || location.protocol === 'http:') mapFrame.src = 'map.html';
   prompt.hidden = false;
   reset();
   if (matchMedia('(pointer:fine)').matches) focusLine(false);
