@@ -124,6 +124,13 @@ nav a[aria-current]::after {
 .tools button { gap: 6px; font-size: 14px; font-weight: 500; height: 42px; justify-content: center; }
 .tools button:hover, .dialog-bar button:hover { color: var(--link); }
 .tools svg { width: 19px; height: 19px; }
+.shell-link { display: grid; place-items: center; color: inherit; min-width: 26px; min-height: 38px; }
+.shell-link:hover { color: var(--link); }
+.shell-link svg { width: 21px; height: 21px; }
+@media (max-width: 375px) {
+  .masthead .tools { gap: 5px; }
+  .masthead .signature { font-size: 27px; }
+}
 #theme { width: 28px; }
 #theme svg { width: 21px; height: 21px; }
 #toggle { display: none; }

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 140" role="img" aria-label="Zhenxin Ai">
+  <defs>
+    <linearGradient id="ink" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#a2e5eb"/>
+      <stop offset=".37" stop-color="#81c9eb"/>
+      <stop offset=".65" stop-color="#78b3f0"/>
+      <stop offset="1" stop-color="#759aff"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="#71c8d3"/>
+      <stop offset=".58" stop-color="#669fde"/>
+      <stop offset="1" stop-color="#607fdd"/>
+    </linearGradient>
+    <!-- Hand-set glyphs on a 10 × 24 terminal cell grid. -->
+    <path id="z" d="M0 0h70v24H60v24H50v24H40v24h30v24H0V96H10V72H20V48H30V24H0Z"/>
+    <path id="h" d="M0 0h20v48h30V0h20v120H50V72H20v48H0Z"/>
+    <path id="e" d="M0 0h70v24H20v24h30v24H20v24h50v24H0Z"/>
+    <path id="n" d="M0 0h30v24h10v24h10v24h10V0h20v120H50V96H40V72H30V48H20v72H0Z"/>
+    <path id="x" d="M0 0h20v24h10v24h10V24h10V0h20v24H60v24H50v24h10v24h10v24H50V96H40V72H30v24H20v24H0V96H10V72H20V48H10V24H0Z"/>
+    <path id="i" d="M0 0h20v120H0Z"/>
+    <path id="a" fill-rule="evenodd" d="M0 24h10V0h50v24h10v96H50V72H20v48H0ZM20 24v24h30V24Z"/>
+    <g id="name">
+      <use xlink:href="#z"/>
+      <use xlink:href="#h" x="80"/>
+      <use xlink:href="#e" x="160"/>
+      <use xlink:href="#n" x="240"/>
+      <use xlink:href="#x" x="330"/>
+      <use xlink:href="#i" x="410"/>
+      <use xlink:href="#n" x="440"/>
+      <use xlink:href="#a" x="565"/>
+      <use xlink:href="#i" x="645"/>
+    </g>
+  </defs>
+  <g transform="scale(1.063 1)">
+    <g fill="none" stroke="url(#edge)" stroke-width="1.15">
+      <use xlink:href="#name" x="7" y="15"/>
+      <use xlink:href="#name" x="4" y="11"/>
+    </g>
+    <use xlink:href="#name" fill="url(#ink)"/>
+  </g>
+</svg>
